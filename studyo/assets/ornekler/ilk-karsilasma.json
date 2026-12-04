@@ -1,0 +1,92 @@
+{
+  "title": "İlk karşılaşma · Defne ve Kerem",
+  "characters": {
+    "defne": {
+      "name": "Defne",
+      "descriptor": "28-year-old Turkish woman illustrator",
+      "hair": "voluminous curly copper-red shoulder-length hair",
+      "face": "light freckles",
+      "accessories": "round tortoiseshell glasses",
+      "outfit": "a mustard-yellow raincoat over a white t-shirt",
+      "short": "curly copper-red hair, tortoiseshell glasses, mustard-yellow raincoat",
+      "signature": "yellow raincoat",
+      "pronoun": "her"
+    },
+    "kerem": {
+      "name": "Kerem",
+      "descriptor": "31-year-old Turkish man who runs a vinyl record shop in Karaköy",
+      "hair": "dark brown wavy hair",
+      "face": "a short trimmed beard",
+      "outfit": "an olive-green wool coat over a cream knit sweater",
+      "short": "dark wavy hair, trimmed beard, olive-green wool coat",
+      "signature": "green coat",
+      "pronoun": "his"
+    }
+  },
+  "global": {
+    "environment": "under the striped awning of a small vinyl record shop in Karaköy, Istanbul, rainy street at blue hour",
+    "light": "yağmurlu akşam",
+    "frame_style": "cinematic film still, shot on 35mm film, natural grain",
+    "tempo": "sakin",
+    "aspect": "16:9",
+    "audio": "steady rain on the awning, distant traffic, no music"
+  },
+  "shots": [
+    {
+      "summary": "Defne sundurmaya sığınıyor, Kerem kapıda",
+      "scale": "geniş plan",
+      "move": "yavaş yaklaşma",
+      "in_frame": ["defne", "kerem"],
+      "positions": { "defne": "left", "kerem": "right" },
+      "frame": "Defne just arriving under the awning, soaked; Kerem standing in the shop doorway holding a vinyl record",
+      "actions": {
+        "defne": "runs in from the rain and stops under the striped awning, shaking rain from her curly hair",
+        "kerem": "stands in the shop doorway, lowers the record he is holding and watches her"
+      },
+      "physics": "rain falls, the wet street shimmers",
+      "duration": 4
+    },
+    {
+      "summary": "Çizimleri birlikte topluyorlar",
+      "scale": "ikili orta plan",
+      "move": "sabit",
+      "positions": { "defne": "left", "kerem": "right" },
+      "frame": "both crouching on the wet pavement among scattered pencil drawings",
+      "actions": {
+        "defne": "gathers her scattered drawings from the wet pavement",
+        "kerem": "picks up one drawing and hands it to her"
+      },
+      "micro": ["both pause for a second as their hands touch", "rain drips from the awning"],
+      "duration": 4
+    },
+    {
+      "summary": "Kerem dükkânının çizimini görüyor",
+      "angle": "omuz üstü",
+      "move": "sabit",
+      "camera_note": "the camera stays behind Defne on the left, shallow depth of field",
+      "in_frame": ["defne", "kerem"],
+      "positions": { "defne": "left", "kerem": "right" },
+      "frame": "seen over Defne's shoulder, Kerem holding a pencil drawing of his own record shop",
+      "actions": {
+        "kerem": "looks at the pencil drawing of his own shop, raises his eyes to Defne and breaks into a warm, surprised smile"
+      },
+      "micro": ["soft rain in the background"],
+      "duration": 4
+    },
+    {
+      "summary": "Defne defterini alıp gülümsüyor",
+      "angle": "karşı çekim",
+      "move": "sabit",
+      "camera_note": "the camera stays behind Kerem on the right",
+      "in_frame": ["defne", "kerem"],
+      "positions": { "defne": "left", "kerem": "right" },
+      "frame": "seen over Kerem's shoulder, Defne facing him under the awning",
+      "actions": {
+        "defne": "takes the sketchbook from Kerem's hand, holds it to her chest and smiles shyly, glancing down and back up at Kerem"
+      },
+      "micro": ["gentle rain behind her"],
+      "tempo": "sakin",
+      "duration": 4
+    }
+  ]
+}

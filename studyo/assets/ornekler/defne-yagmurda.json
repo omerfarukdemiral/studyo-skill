@@ -1,0 +1,81 @@
+{
+  "title": "Yağmurda atölyeye · Defne",
+  "characters": {
+    "defne": {
+      "name": "Defne",
+      "descriptor": "28-year-old Turkish woman illustrator",
+      "hair": "voluminous curly copper-red shoulder-length hair",
+      "face": "light freckles",
+      "accessories": "round tortoiseshell glasses",
+      "outfit": "a mustard-yellow raincoat over a white t-shirt",
+      "short": "curly copper-red hair, tortoiseshell glasses, mustard-yellow raincoat",
+      "signature": "yellow raincoat",
+      "pronoun": "her"
+    }
+  },
+  "global": {
+    "environment": "a steep cobblestone street in Galata, Istanbul, Galata Tower glowing at the top of the street",
+    "light": "yağmurlu akşam",
+    "frame_style": "cinematic film still, shot on 35mm film, natural grain",
+    "tempo": "sinematik",
+    "aspect": "16:9",
+    "audio": "heavy rain on cobblestones, footsteps splashing, no music"
+  },
+  "image": {
+    "characters": ["defne"],
+    "references": false,
+    "action": "sketching in a sketchbook with a pencil",
+    "environment": "sitting at a wooden desk in her small cluttered art studio in Karaköy, Istanbul, potted plants, illustration prints pinned on the wall, tall window with a view of Galata Tower",
+    "light": "Golden hour sunlight streaming through the window, warm rim light on her hair, floating dust particles, long soft shadows",
+    "camera": { "scale": "orta plan", "angle": "göz hizası", "lens": "35mm", "dof": "shallow depth of field" },
+    "style": "film fotoğraf",
+    "text": { "content": "İstanbul Çizim Günleri", "on": "a small poster on the wall", "typography": "bold hand-lettered type" },
+    "aspect": "4:3"
+  },
+  "shots": [
+    {
+      "summary": "Yokuşu koşarak çıkıyor",
+      "scale": "çok geniş plan",
+      "move": "vinç iniş",
+      "frame": "running uphill toward the camera through heavy rain, small in the frame",
+      "actions": { "defne": "runs uphill through heavy rain toward the camera" },
+      "physics": "raindrops falling, wet cobblestones shimmering, Galata Tower glowing",
+      "tempo": "sinematik",
+      "duration": 4
+    },
+    {
+      "summary": "Kameraya doğru koşuyor, gülüyor",
+      "scale": "orta plan",
+      "move": "geri takip",
+      "frame": "running toward the camera, laughing, holding her sketchbook under her raincoat",
+      "actions": { "defne": "runs toward camera through the rain, laughing, protecting her sketchbook under her raincoat" },
+      "micro": ["hair bouncing", "raindrops streaking past"],
+      "tempo": "sinematik",
+      "duration": 4
+    },
+    {
+      "summary": "Atölyeye girip saçını silkeliyor",
+      "scale": "yakın plan",
+      "move": "el kamerası",
+      "environment": "the doorway of her small art studio in Karaköy, the rainy blue street behind her",
+      "frame": "stepping inside out of the rain, wet curls, droplets on her glasses",
+      "actions": { "defne": "steps inside out of the rain, shakes the water from her curly hair, wipes droplets off her glasses and smiles softly" },
+      "micro": ["rain keeps falling in the blue street behind her"],
+      "tempo": "sakin",
+      "duration": 4
+    },
+    {
+      "summary": "Masaya oturup çizmeye başlıyor",
+      "scale": "orta plan",
+      "move": "dolly in",
+      "environment": "at a wooden desk in her small cluttered art studio in Karaköy, tall window streaked with rain",
+      "light": "warm desk lamp glow against the cool blue rainy window",
+      "frame": "sitting at her desk, a damp sketchbook open in front of her, pencil in hand",
+      "actions": { "defne": "flattens the damp sketchbook page and begins to draw with her pencil" },
+      "physics": "rain streams down the window behind her, the desk lamp glows warmly",
+      "tempo": "sakin",
+      "audio": "soft rain on the window, pencil scratching on paper, no music",
+      "duration": 4
+    }
+  ]
+}
