@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stüdyo · Kullanım rehberi</title>
+<meta name="description" content="Stüdyo: görsel ve video üretimi için prompt yönetmeni. Kurulum, ilk deneme, örnek istekler, komut satırı ve kopya kâğıtları.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Instrument+Sans:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0d2326);--ink:light-dark(#1b1a17,#f1ede3);--mute:light-dark(#5d5a52,#a9b9b6);--card:light-dark(#fff,#123035);--line:light-dark(#e4dfd3,#24474c);--mus:#f2c230;--cop:light-dark(#c4471f,#ff7a4d);--teal:#0f3b40;--paper:#f1ede3;--code:light-dark(#f3efe4,#0a1c1f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:112%;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,76px)}h2{font-size:clamp(28px,4vw,42px);margin-top:0}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 .8em}a{color:var(--cop)}
+code,pre,.en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em}
+:not(pre)>code{background:var(--code);padding:1px 6px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:18px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+nav.top b{font-family:Archivo;font-stretch:112%;margin-right:auto;flex:none}
+nav.top a,nav.top b{flex:none}
+nav.top a{color:var(--ink);text-decoration:none;font-size:15px;opacity:.8}nav.top a:hover{opacity:1}
+header.hero{background:var(--mus);color:#1b1a17;padding:72px 0 64px}
+header.hero .kick{color:#1b1a17!important;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:15px;margin-bottom:14px;letter-spacing:.02em}
+header.hero p.lead{font-size:clamp(19px,2.3vw,24px);max-width:36ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid #1b1a17;color:#1b1a17}
+.btn.pri{background:#1b1a17;color:var(--mus)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section.dark{background:var(--teal);color:var(--paper);border-bottom:0}
+section.dark .mute{color:#b7cac6}section.dark .card,section.dark ol.steps>li{background:#ffffff0d;border-color:#ffffff22;color:var(--paper)}
+section.dark ol.steps .time{color:#b7cac6}
+.kick{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:14px;color:var(--cop);margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+section.dark .kick{color:var(--mus)}
+.mute{color:var(--mute)}
+.note{font-family:Caveat,cursive;font-size:1.4em;color:var(--cop);line-height:1.1}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.card h3{margin-top:4px}
+.chip{display:inline-block;padding:3px 12px;border-radius:99px;color:#1b1a17;font-weight:600;font-size:13px}
+.L1{background:#f2c230}.L2{background:#9fd3c7}.L3{background:#ffb48f}.L4{background:#c6c1f5}.L5{background:#e6d9b8}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow:auto;white-space:pre-wrap;line-height:1.55;margin:10px 0 0;padding-right:104px}
+@media(max-width:640px){pre{padding-right:18px;padding-top:44px}}
+section.dark pre{background:#0a1c1f;border-color:#ffffff22;color:var(--paper)}
+.copy{position:absolute;top:8px;right:8px;font:600 13px "Instrument Sans",sans-serif;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.copy:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--cop);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+.tabs button{font:600 15px "Instrument Sans",sans-serif;min-height:42px;padding:6px 18px;border-radius:99px;border:2px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--mus);border-color:var(--mus);color:#1b1a17}
+[role=tabpanel][hidden]{display:none}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:16px}
+ol.steps>li{counter-increment:s;position:relative;padding:20px 22px 18px 74px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+ol.steps>li::before{content:counter(s);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--mus);color:#1b1a17;display:grid;place-items:center;font-family:Archivo;font-stretch:112%;font-weight:800}
+ol.steps .time{float:right;font-size:13px;color:var(--mute);font-weight:600}
+span.ask{display:block}
+.ask{border-left:5px solid var(--mus);padding:10px 16px;background:var(--code);border-radius:0 8px 8px 0;font-style:italic;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo;font-stretch:112%;font-size:14px}
+td.en{color:var(--cop)}
+.filter{width:100%;max-width:420px;font:400 16px "Instrument Sans",sans-serif;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;margin-bottom:12px}
+.tree{display:grid;gap:10px}
+.tree div{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.tree b.ans{background:var(--mus);color:#1b1a17;border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+ul.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.check li{padding-left:28px;position:relative}
+ul.check li::before{content:"";position:absolute;left:2px;top:.45em;width:14px;height:14px;border-radius:4px;border:2px solid var(--cop)}
+footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
+@media(max-width:640px){ol.steps>li{padding:62px 18px 16px}ol.steps>li::before{left:18px;top:16px}ol.steps .time{float:none;display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Bölümler"><div class="wrap">
+ <b>Stüdyo</b>
+ <a href="#kurulum">Kurulum</a><a href="#ilk-deneme">İlk deneme</a><a href="#istekler">Örnek istekler</a><a href="#kopya">Kopya kâğıdı</a><a href="#cli">Komut satırı</a><a href="#sss">SSS</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <div class="kick">STÜDYO 2.0 · AGENT SKILL · v1.0</div>
+ <h1>Türkçe anlat, kusursuz prompt'u al.</h1>
+ <p class="lead">Görsel ve video üretimi için prompt yönetmeni. Sahne tarifi, kamera dili, model seçimi, karakter tutarlılığı, düzenleme, video ve çekim listesi tek bir skill'de.</p>
+ <div class="btns">
+  <a class="btn pri" href="studyo.skill" download>studyo.skill indir</a>
+  <a class="btn" href="https://github.com/omerfarukdemiral/studyo-skill">GitHub reposu</a>
+  <a class="btn" href="#ilk-deneme">15 dakikalık ilk deneme</a>
+ </div>
+</div></header>
+
+<main>
+
+<section id="ne"><div class="wrap">
+ <div class="kick">Ne yapar?</div>
+ <h2>Yazmadığın her kararı model verir. Stüdyo bu kararları geri alır.</h2>
+ <p class="mute" style="max-width:62ch">Sen Türkçe anlatırsın; skill eğitimdeki bütün teknikleri uygulayarak hedef modele hazır, kopyalanabilir İngilizce prompt'u, gerekçesini ve kontrol listesini verir.</p>
+ <div class="grid g3" style="margin-top:22px">
+  <div class="card"><span class="chip L1">Görsel</span><h3>Sahne tarifi</h3><p>Beş katman (özne, ortam, ışık, kamera, stil) ve dört alışkanlık. Sıfat yerine somut tarif, yasak yerine olumlu tarif, metin tırnakta, önemli olan başta.</p></div>
+  <div class="card"><span class="chip L4">Kamera</span><h3>Kamera dili</h3><p>6 plan, 8 açı, lens, kompozisyon ve 9 kamera hareketi. "Orta plan, geri takip" yaz, doğru İngilizce ifadeyi al.</p></div>
+  <div class="card"><span class="chip L5">Model</span><h3>Model seçimi ve biçimi</h3><p>Nano Banana, GPT Image, Midjourney, Seedream, FLUX, Veo, Kling, Seedance. Her birine kendi kuralıyla yazar.</p></div>
+  <div class="card"><span class="chip L3">Tutarlılık</span><h3>Aynı karakter, her sahnede</h3><p>Kimlik kartı, karakter sayfası, referanslı sahne. İki karakterde isim, yer, iş ve 180 derece kuralı.</p></div>
+  <div class="card"><span class="chip L2">Video</span><h3>Değişimi yaz</h3><p>Bir çekim, bir aksiyon, bir kamera hareketi. Küçük hareketler, başlangıç karesi, Veo için ses satırı.</p></div>
+  <div class="card"><span class="chip L1">Sahne</span><h3>Çekim listesi</h3><p>Kısa film için çekim listesi, her çekime başlangıç karesi ve video prompt'u, süreklilik raporu.</p></div>
+ </div>
+</div></section>
+
+<section id="kurulum"><div class="wrap">
+ <div class="kick">Kurulum</div>
+ <h2>Nerede kullanacaksın?</h2>
+ <div class="tabs" role="tablist" aria-label="Kurulum yüzeyi">
+  <button role="tab" id="t-ai" aria-controls="p-ai" aria-selected="true">Claude.ai</button>
+  <button role="tab" id="t-cc" aria-controls="p-cc" aria-selected="false" tabindex="-1">Claude Code</button>
+  <button role="tab" id="t-gem" aria-controls="p-gem" aria-selected="false" tabindex="-1">Gemini Gem / Custom GPT</button>
+ </div>
+ <div role="tabpanel" id="p-ai" aria-labelledby="t-ai">
+  <ol class="steps">
+   <li><b>Paketi indir.</b> Yukarıdaki <a href="studyo.skill" download>studyo.skill</a> düğmesinden ya da <a href="https://github.com/omerfarukdemiral/studyo-skill/releases/latest">son sürüm sayfasından</a>.</li>
+   <li><b>Kod yürütmeyi aç.</b> Ayarlar → Yetenekler bölümünde kod yürütme ve dosya oluşturma açık olsun. Komut satırı aracı bununla çalışır.</li>
+   <li><b>Skill'i yükle.</b> Aynı bölümden skill yükleme seçeneğiyle <code>studyo.skill</code> dosyasını ekle. Organizasyon hesabında bu seçeneği yönetici kapatmış olabilir.</li>
+   <li><b>Dene.</b> Yeni bir sohbette: <span class="ask">Stüdyo ile bana yağmurlu bir Galata sokağında bir illüstratörün görsel prompt'unu yaz, GPT Image kullanacağım.</span></li>
+  </ol>
+ </div>
+ <div role="tabpanel" id="p-cc" aria-labelledby="t-cc" hidden>
+  <pre><code>git clone https://github.com/omerfarukdemiral/studyo-skill
+cp -r studyo-skill/studyo ~/.claude/skills/studyo</code></pre>
+  <p style="margin-top:14px">Claude Code'u yeniden başlat. Skill, görsel/video prompt isteklerinde kendiliğinden devreye girer; istersen adını da söyleyebilirsin: <em>"studyo skill'iyle…"</em></p>
+ </div>
+ <div role="tabpanel" id="p-gem" aria-labelledby="t-gem" hidden>
+  <ol class="steps">
+   <li><b>Talimat:</b> <code>studyo/SKILL.md</code> dosyasının içeriğini Gem ya da GPT talimatlarına yapıştır.</li>
+   <li><b>Bilgi dosyaları:</b> <code>studyo/references/</code> içindeki 9 dosyayı bilgi kaynağı olarak yükle.</li>
+   <li><b>Sınır:</b> Burada komut satırı aracı çalışmaz. Kurallar aynen uygulanır ama otomatik lint ve süreklilik kontrolü olmaz.</li>
+  </ol>
+ </div>
+</div></section>
+
+<section id="ilk-deneme" class="dark"><div class="wrap">
+ <div class="kick">İlk deneme · 15 dakika</div>
+ <h2>Karakterden üç çekimlik sahneye</h2>
+ <p class="mute" style="max-width:62ch">Görsel için Nano Banana, video için Kling örneğiyle. Başka araç kullanıyorsan ilk mesajda adını söylemen yeterli.</p>
+ <ol class="steps" style="margin-top:22px">
+  <li><span class="time">1 dk</span><b>Başlat.</b>
+   <pre><code>Stüdyo skill'ini kullanarak kendi karakterimle üç çekimlik kısa bir sahne kurdur. Görsel için Nano Banana, video için Kling kullanacağım.</code></pre></li>
+  <li><span class="time">3 dk</span><b>Karakter kartı.</b> 2–3 ayırt edici detay ver:
+   <pre><code>Selin, 30 yaşında seramik sanatçısı. Kısa siyah küt saç, burnunda küçük bir hızma, kil lekeli lacivert önlük, beyaz gömlek.</code></pre>
+   Kimlik kartı ve karakter sayfası prompt'unu alırsın. Sayfayı üret; dört görünüşte saç, hızma ve önlük aynı mı, kontrol et.</li>
+  <li><span class="time">3 dk</span><b>Çekim listesi.</b>
+   <pre><code>Selin atölyesinde çömlek çarkında bir kâse yapıyor, kâse çöküyor, gülüp yeniden başlıyor. Sakin, sıcak, öğleden sonra ışığı.</code></pre>
+   Her çekim için iki kart gelir: başlangıç karesi ve video. Her satırda tek aksiyon, en fazla bir kamera hareketi olmalı.</li>
+  <li><span class="time">4 dk</span><b>Başlangıç kareleri.</b> Karakter sayfasını referans görsel olarak ekleyip üç kareyi üret. Beğenmediğin ayrıntıyı söyle, tek değişiklikli düzenleme komutu gelir:
+   <pre><code>2. karede eller fazla bulanık, düzelt.</code></pre></li>
+  <li><span class="time">3 dk</span><b>Video taslakları.</b> Her kareyi kendi prompt'uyla <b>düşük çözünürlükte</b> canlandır. Kling'de negatif alanı skill'in verdiği satırla doldur.</li>
+  <li><span class="time">1 dk</span><b>Değerlendir.</b> Sonucu anlat ya da kareyi paylaş:
+   <pre><code>3. çekimde kamera dolly yapacaktı ama zoom gibi oldu.</code></pre>
+   Skill kontrol listesine göre değerlendirip daraltılmış tek bir yeni prompt önerir.</li>
+ </ol>
+ <p class="note" style="margin-top:24px;color:var(--mus)">Önce görseli mükemmelleştir; video en pahalı adım.</p>
+</div></section>
+
+<section id="istekler"><div class="wrap">
+ <div class="kick">Örnek istekler</div>
+ <h2>Ne dersen ne alırsın?</h2>
+ <div class="grid g2" style="margin-top:18px">
+  <div class="card"><h3>Tek görsel</h3><div class="ask">Karaköy'de atölyesinde çizen kızıl saçlı bir illüstratör, altın saat, film fotoğraf gibi. GPT Image.</div><p class="mute">Beş katmanlı prompt, senin yerine seçilenler, kontrol listesi.</p></div>
+  <div class="card"><h3>Afiş metni</h3><div class="ask">Duvarda "İstanbul Çizim Günleri" yazan bir afiş olsun.</div><p class="mute">Metin tırnakta, yazı tipiyle; Türkçe "İ" uyarısı; GPT Image önerisi.</p></div>
+  <div class="card"><h3>Prompt teşhisi</h3><div class="ask">Bu prompt neden kötü: "güzel kızıl saçlı kız, çok estetik, 8k, masterpiece, bulanık olmasın"</div><p class="mute">Kuraldan kurala hata listesi ve yeniden yazılmış hali.</p></div>
+  <div class="card"><h3>Düzenleme</h3><div class="ask">Yağmurluğu zümrüt yeşili yap, bir de kedi ekle, gece olsun.</div><p class="mute">Üç ayrı adım; her biri tek değişiklik + koruma cümlesi.</p></div>
+  <div class="card"><h3>Görseli canlandırma</h3><div class="ask">Bu kareyi Veo ile canlandır: kız pencereye bakıp gülümsesin.</div><p class="mute">Sadece değişimi anlatan video prompt'u, kamera cümlesi, ses satırı.</p></div>
+  <div class="card"><h3>İki karakter</h3><div class="ask">Defne ile Kerem yağmurda sundurmada karşılaşıyor, dört çekim.</div><p class="mute">Çekim listesi, iki referans eşlemesi, isim-yer-iş, 180 derece kontrolü.</p></div>
+  <div class="card"><h3>Model seçimi</h3><div class="ask">Ürün fotoğrafı için hangi modeli kullanayım?</div><p class="mute">Karar ağacına göre öneri ve gerekçe.</p></div>
+  <div class="card"><h3>Kamera</h3><div class="ask">Karakteri güçlü göstermek istiyorum, nasıl çekeyim?</div><p class="mute">Açı, lens ve kompozisyon önerisi, hazır kamera cümlesi.</p></div>
+ </div>
+</div></section>
+
+<section id="kart"><div class="wrap">
+ <div class="kick">Çıktı biçimi</div>
+ <h2>Her cevap bir çekim kartı</h2>
+ <pre><code>**Çekim kartı · Atölyede altın saat**
+Model: GPT Image · Oran: 4:3 · Tür: görsel
+
+Defne, a 28-year-old Turkish woman illustrator with voluminous curly copper-red
+shoulder-length hair, light freckles, round tortoiseshell glasses, wearing a
+mustard-yellow raincoat over a white t-shirt, sketching in a sketchbook. At a wooden
+desk in her art studio in Karaköy, window with a view of Galata Tower. Golden hour
+sunlight, warm rim light on her hair. Medium shot, eye level, 35mm lens, shallow
+depth of field. Shot on Kodak Portra 400 film. A small poster on the wall clearly
+reads "İstanbul Çizim Günleri" in bold hand-lettered type.
+
+Neden böyle: özne başta · ışık saat + yön · kamera ölçek + açı + lens · stil malzeme
+Senin yerine seçtiklerim: 35mm, Kodak Portra
+Kontrol: gözlük ve çiller · "İ" harfi · ışık sıcak mı
+Sonraki adım: "Change her raincoat color to emerald green. Keep everything else exactly the same."</code></pre>
+</div></section>
+
+<section id="kopya"><div class="wrap">
+ <div class="kick">Kopya kâğıdı</div>
+ <h2>Formüller ve terimler</h2>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="card"><h3>Görsel: beş katman</h3>
+   <pre><code>[ÖZNE: kim, görünüş, kıyafet], [EYLEM]
+[ORTAM: nerede, nesneler]
+[IŞIK: saat, yön, renk]
+[KAMERA: ölçek, açı, lens, alan derinliği]
+[STİL: malzeme + teknik + doku]
+[METİN: "tırnak içinde"]</code></pre></div>
+  <div class="card"><h3>Video: beş katman</h3>
+   <pre><code>[KAMERA: tek hareket, yön, hız]
+[ÖZNE: kısa, kare zaten gösteriyor]
+[AKSİYON: tek ana fiil]
+[ORTAM ve FİZİK: saç, kumaş, yağmur]
+[TEMPO ve STİL]
+[SES (Veo): ortam, diyalog]</code></pre></div>
+  <div class="card"><h3>Düzenleme komutu</h3>
+   <pre><code>[Ne]'yi [Neye] yap. Keep everything else exactly the same.</code></pre>
+   <p class="mute" style="margin-top:10px">Her komutta tek değişiklik. Bozulursa önceki sürüme dön ve komutu daralt.</p></div>
+  <div class="card"><h3>İki karakter</h3>
+   <pre><code>Defne, on the left in the yellow raincoat, [aksiyon].
+Kerem, on the right in the green coat, [aksiyon].</code></pre>
+   <p class="mute" style="margin-top:10px">İsim ver, yer ver, iş ver. Kamera hayali çizgiyi geçmesin.</p></div>
+ </div>
+
+ <h3 style="margin-top:34px">Hangi model?</h3>
+ <div class="grid g2">
+  <div class="tree" aria-label="Görsel karar ağacı">
+   <div>Görselde okunacak metin var mı?<b class="ans">GPT Image</b></div>
+   <div>Düzenleme ya da karakteri taşıma mı?<b class="ans">Nano Banana</b></div>
+   <div>Tarz ve estetik keşfi mi?<b class="ans">Midjourney</b></div>
+   <div>Fotoğraf gerçekliğinde sahne/ürün mü?<b class="ans">Seedream · FLUX</b></div>
+  </div>
+  <div class="tree" aria-label="Video karar ağacı">
+   <div>Ses ya da diyalog lazım mı?<b class="ans">Veo</b></div>
+   <div>Gerçekçi insan hareketi, hızlı taslak?<b class="ans">Kling</b></div>
+   <div>Çoklu referans, çok çekimli sahne?<b class="ans">Seedance</b></div>
+   <div>Fikir denemesi, B-roll?<b class="ans">Herhangi biri</b></div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:34px">Türkçe terim → prompt ifadesi</h3>
+ <input class="filter" id="q" type="search" placeholder="Ara: orta plan, dolly, altın saat…" aria-label="Terim ara">
+ <div style="overflow-x:auto"><table id="vocab"><thead><tr><th>Grup</th><th>Türkçe</th><th>Prompt'a yaz</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section id="cli" class="dark"><div class="wrap">
+ <div class="kick">Komut satırı</div>
+ <h2>studyo.py: kuralların kod karşılığı</h2>
+ <p class="mute" style="max-width:62ch">Python 3.9+, bağımlılık yok. Claude kod çalıştırabildiği ortamda bu aracı kendisi kullanır; sen de doğrudan çalıştırabilirsin.</p>
+ <pre><code>S=studyo/scripts/studyo.py
+python $S models                                   # karar ağacı
+python $S vocab move                               # Türkçe terim → prompt ifadesi
+python $S card  proje.json                         # kimlik kartı + karakter sayfası
+python $S image proje.json --model gpt-image       # görsel prompt'u
+python $S video proje.json --shot 2 --model veo    # tek çekim video prompt'u
+python $S film  proje.json --image-model nano-banana --video-model kling --out film.md
+python $S edit  "Change her raincoat to emerald green" --keep "Defne and the desk"
+python $S lint  "&lt;prompt&gt;" --kind video --chars Defne,Kerem</code></pre>
+ <p style="margin-top:18px">Kendi projen için <a style="color:var(--mus)" href="https://github.com/omerfarukdemiral/studyo-skill/blob/main/studyo/assets/proje-sablonu.json">proje şablonunu</a> kopyala. Değerler Türkçe olabilir: <code>"scale": "orta plan"</code>, <code>"move": "geri takip"</code>, <code>"light": "altın saat"</code>.</p>
+ <p>Hazır çıktılar: <a style="color:var(--mus)" href="https://github.com/omerfarukdemiral/studyo-skill/blob/main/ornekler/yagmurda-atolyeye.md">Yağmurda atölyeye</a> · <a style="color:var(--mus)" href="https://github.com/omerfarukdemiral/studyo-skill/blob/main/ornekler/ilk-karsilasma.md">İlk karşılaşma</a> · <a style="color:var(--mus)" href="https://github.com/omerfarukdemiral/studyo-skill/blob/main/ornekler/balat-lodos-sablon.md">Balat'ta lodos</a></p>
+</div></section>
+
+<section id="kontrol"><div class="wrap">
+ <div class="kick">Kontrol listesi</div>
+ <h2>Üretmeden önce beş soru</h2>
+ <div class="grid g2">
+  <div class="card"><h3>Görsel</h3><ul class="check">
+   <li>Beş katman dolu mu?</li><li>Özne başta mı?</li><li>"Güzel, 8k, masterpiece" gibi boş kelime kalmadı mı?</li><li>Yasak yerine olumlu tarif mi?</li><li>Karakter kartı kelimesi kelimesine mi?</li></ul></div>
+  <div class="card"><h3>Video</h3><ul class="check">
+   <li>Tek kamera hareketi, yönü ve hızı var mı?</li><li>Tek ana aksiyon mu?</li><li>Saç, kumaş, yağmur gibi küçük hareketler yazılı mı?</li><li>İki karakterde isim ve sol/sağ var mı?</li><li>Önce taslak, sonra final mi?</li></ul></div>
+ </div>
+</div></section>
+
+<section id="sss"><div class="wrap">
+ <div class="kick">Sık sorulanlar</div>
+ <h2>SSS</h2>
+ <details><summary>Skill görsel ya da video üretiyor mu?</summary><p>Hayır. Prompt'u, gerekçesini ve kontrol listesini yazar. Üretimi kendi aracında (Gemini, ChatGPT, Midjourney, Higgsfield, Kling…) yaparsın. Sonucu paylaşırsan değerlendirip bir sonraki adımı önerir.</p></details>
+ <details><summary>Neden prompt'lar İngilizce?</summary><p>Çoğu model İngilizce prompt'ta daha tutarlı. Sen Türkçe anlatırsın, skill çevirir. Görselde görünecek Türkçe metin tırnak içinde Türkçe kalır.</p></details>
+ <details><summary>Model sürümleri değişince ne olacak?</summary><p>Model bilgisinin tamamı tek dosyada: <code>studyo/references/03-model-profilleri.md</code>. Yeni sürüm çıktığında sadece orası güncellenir. Skill emin olmadığı özelliği "aracın arayüzünde kontrol edin" diye işaretler.</p></details>
+ <details><summary>Gerçek bir kişiyi ya da markayı kullanabilir miyim?</summary><p>Skill gerçek, tanınabilir kişilerin, telifli karakterlerin ve başka markaların taklidi için prompt yazmaz; özgün bir karakter ya da kendi markan için alternatif önerir. Yayımlarken platformun "yapay zekâ ile üretildi" etiketini kullan.</p></details>
+ <details><summary>Skill'i nasıl güncellerim?</summary><p><a href="https://github.com/omerfarukdemiral/studyo-skill/releases/latest">Son sürüm sayfasından</a> yeni <code>studyo.skill</code> dosyasını indirip aynı yerden tekrar yükle. Claude Code'da <code>git pull</code> yapıp klasörü yeniden kopyala.</p></details>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+ Stüdyo 2.0 eğitiminin (Modül 1 Görsel, Modül 2 Video) skill hali · MIT lisansı · <a href="https://github.com/omerfarukdemiral/studyo-skill">GitHub</a> · <a href="https://github.com/omerfarukdemiral/studyo-skill/blob/main/docs/yetenek-haritasi.md">Yetenek haritası</a> · <a href="https://github.com/omerfarukdemiral/studyo-skill/blob/main/docs/PRD.md">PRD</a>
+ <br><span id="build"></span>
+</div></footer>
+
+<script>
+const VOCAB = /*VOCAB_JSON*/{};
+const GROUP = {scale:"Plan",angle:"Açı",lens:"Lens",composition:"Kompozisyon",move:"Kamera hareketi",light:"Işık",style:"Stil"};
+const tb = document.querySelector('#vocab tbody');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rows = Object.entries(VOCAB).flatMap(([g, m]) => Object.entries(m).map(([tr, en]) => [GROUP[g] || g, tr, en]));
+function draw(q) {
+  const k = (q || '').toLocaleLowerCase('tr').trim();
+  const list = rows.filter(r => !k || r.join(' ').toLocaleLowerCase('tr').includes(k));
+  tb.innerHTML = list.map(([g, tr, en]) => `<tr><td class="mute">${esc(g)}</td><td>${esc(tr)}</td><td class="en">${esc(en)}</td></tr>`).join('')
+    || '<tr><td colspan="3" class="mute">Sonuç yok.</td></tr>';
+}
+document.getElementById('q').addEventListener('input', e => draw(e.target.value));
+draw('');
+
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button');
+  b.className = 'copy'; b.type = 'button'; b.textContent = 'Kopyala';
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Kopyalandı'; }
+    catch (e) { b.textContent = 'Kopyalanamadı'; }
+    setTimeout(() => b.textContent = 'Kopyala', 1500);
+  });
+  pre.appendChild(b);
+});
+
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function select(t) {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  t.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => select(t));
+  t.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length]);
+    if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length]);
+  });
+});
+const BUILD = "/*BUILD*/";
+if (!BUILD.startsWith('/*')) document.getElementById('build').textContent = 'Sürüm: ' + BUILD;
+</script>
+</body>
+</html>

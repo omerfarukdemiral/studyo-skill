@@ -4,6 +4,8 @@ Stüdyo 2.0 eğitiminin (Modül 1 Görsel, Modül 2 Video) bütün tekniklerini 
 
 > Semih'e, Stüdyo 2.0'ın ardından. İyi çekimler. — Ömer
 
+**📖 Kullanım rehberi: https://omerfarukdemiral.github.io/studyo-skill/**
+
 ## Neler yapar?
 
 - **Sahne tarifi:** Beş katman (özne, ortam, ışık, kamera, stil) ve dört alışkanlık
@@ -57,6 +59,8 @@ studyo/                 skill klasörü (kurulan kısım)
   scripts/studyo.py     kuralların kod karşılığı
   assets/               proje şablonu, Defne ve Kerem örnekleri
 docs/                   PRD, yetenek haritası, ilk deneme rehberi
+site/                   kullanım rehberi sayfası (GitHub Actions ile Pages'e yayınlanır)
+tools/build_site.py     sayfayı ve studyo.skill paketini derler
 ornekler/               araçla üretilmiş örnek çekim listeleri
 tests/                  python -m unittest discover tests
 ```
