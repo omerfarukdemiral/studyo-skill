@@ -1,5 +1,6 @@
 {
-  "_nasil": "Bu dosyayı kopyala, değerleri değiştir. Türkçe terimler (orta plan, geri takip, altın saat, suluboya...) otomatik çevrilir; listeyi görmek için: python scripts/studyo.py vocab. Alt çizgiyle başlayan alanlar açıklamadır, araç bunları okumaz.",
+  "_tarif": "Karakterli kısa film: kimlik kartı, 3 çekim, başlangıç kareleri + video",
+  "_nasil": "Kopyala, değerleri değiştir. Komut: python scripts/studyo.py film proje.json --image-model nano-banana --video-model kling. Türkçe terimler (orta plan, geri takip, altın saat...) otomatik çevrilir: python scripts/studyo.py vocab",
   "title": "Balat'ta lodoslu sabah",
   "characters": {
     "defne": {
@@ -26,10 +27,17 @@
   },
   "image": {
     "_nasil": "Tek görsel için. Komut: python scripts/studyo.py image proje.json --model nano-banana",
-    "characters": ["defne"],
+    "characters": [
+      "defne"
+    ],
     "references": true,
     "action": "climbing the steps with her sketchbook held tight against the wind",
-    "camera": { "scale": "boy plan", "angle": "alt açı", "lens": "geniş açı", "composition": "üçler kuralı" },
+    "camera": {
+      "scale": "boy plan",
+      "angle": "alt açı",
+      "lens": "geniş açı",
+      "composition": "üçler kuralı"
+    },
     "style": "film fotoğraf",
     "aspect": "4:5"
   },
@@ -40,7 +48,9 @@
       "scale": "çok geniş plan",
       "move": "vinç",
       "frame": "small in the frame, climbing the stepped street, laundry flapping above",
-      "actions": { "defne": "climbs the steps against the strong wind, holding her sketchbook tight" },
+      "actions": {
+        "defne": "climbs the steps against the strong wind, holding her sketchbook tight"
+      },
       "physics": "laundry lines flap wildly, her raincoat billows in the wind",
       "duration": 4
     },
@@ -49,8 +59,13 @@
       "scale": "orta plan",
       "move": "el kamerası",
       "frame": "stopping on the steps, the wind lifting the pages of her open sketchbook",
-      "actions": { "defne": "reaches out as one drawing slips from her sketchbook and flies away in the wind" },
-      "micro": ["her curly hair whips across her face", "she laughs in surprise"],
+      "actions": {
+        "defne": "reaches out as one drawing slips from her sketchbook and flies away in the wind"
+      },
+      "micro": [
+        "her curly hair whips across her face",
+        "she laughs in surprise"
+      ],
       "duration": 4
     },
     {
@@ -59,8 +74,13 @@
       "angle": "alt açı",
       "move": "sabit",
       "frame": "looking up toward a wooden balcony, smiling",
-      "actions": { "defne": "looks up and smiles as the drawing floats down from a balcony into her hands" },
-      "micro": ["wind moves her hair", "laundry flaps above"],
+      "actions": {
+        "defne": "looks up and smiles as the drawing floats down from a balcony into her hands"
+      },
+      "micro": [
+        "wind moves her hair",
+        "laundry flaps above"
+      ],
       "tempo": "sakin",
       "duration": 4
     }

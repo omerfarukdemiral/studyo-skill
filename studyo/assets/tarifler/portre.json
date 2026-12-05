@@ -1,0 +1,29 @@
+{
+  "_tarif": "Profil / kurumsal portre (kendi fotoğrafınla)",
+  "_nasil": "Kendi fotoğrafını referans ver; başkasının fotoğrafı için izin al. Komut: image proje.json --model nano-banana",
+  "characters": {
+    "ben": {
+      "name": "the person",
+      "kind": "self",
+      "card": "The person from the reference photo",
+      "pronoun": "their"
+    }
+  },
+  "image": {
+    "characters": [
+      "ben"
+    ],
+    "references": true,
+    "action": "wearing a navy blazer over a white shirt, confident approachable slight smile",
+    "environment": "plain warm gray studio background",
+    "light": "soft key light from the left, subtle rim light",
+    "camera": {
+      "scale": "orta yakın plan",
+      "angle": "göz hizası",
+      "lens": "portre",
+      "dof": "shallow depth of field"
+    },
+    "style": "professional corporate headshot photography",
+    "aspect": "instagram-kare"
+  }
+}

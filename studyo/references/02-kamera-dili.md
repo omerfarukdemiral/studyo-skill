@@ -34,7 +34,7 @@ Kadrajı **beden üzerinden** de tarif et: `from the waist up`, `head to toe`, `
 | Omuz üstü | `over-the-shoulder shot` | Karakterin baktığını onunla görürüz | Diyalog sahnelerinin temeli |
 | Öznel çekim | `POV shot, first-person view` | İzleyici karakterin gözünden bakar | Video, sosyal medya |
 
-Not: Bazı modeller yatık açıyı uygulamaz. Eğitimde Nano Banana kadrajı eğmedi, GPT Image eğdi. Açı gelmiyorsa kamera cümlesini başa al ve `the horizon is tilted 20 degrees` gibi somut yaz.
+Not: Bazı modeller yatık açıyı uygulamaz (denemelerde Nano Banana kadrajı eğmedi, GPT Image eğdi). Açı gelmiyorsa kamera cümlesini başa al ve `the horizon is tilted 20 degrees` gibi somut yaz.
 
 Özel açılar asıl gücünü **sahne dizilerinde** gösterir: önce omuz üstü, sonra yakın plan, sonra öznel çekim.
 

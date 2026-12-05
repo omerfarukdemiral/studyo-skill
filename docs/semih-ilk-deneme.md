@@ -1,6 +1,6 @@
 # Semih için ilk deneme: 15 dakikada karakterden üç çekimlik sahneye
 
-Bu rehber etkinlik çıkışında skill'i ilk kez kullanırken izlenecek yol. Sırayla git; her adımda ne yazacağın ve neyi kontrol edeceğin hazır.
+Bu rehber skill'i ilk kez kullanırken izlenecek yol. Tek bir iş istiyorsan (ör. ürün fotoğrafı) doğrudan ne istediğini yazman yeterli; aşağıdaki akış çok adımlı bir video projesi içindir. Sırayla git; her adımda ne yazacağın ve neyi kontrol edeceğin hazır.
 
 ## 0. Kurulum (2 dk)
 
@@ -51,7 +51,7 @@ Skill kontrol listesine göre değerlendirip daraltılmış tek bir yeni prompt 
 ## Komut satırıyla aynı akış
 
 ```bash
-cp studyo/assets/proje-sablonu.json selin.json   # değerleri değiştir
+python studyo/scripts/studyo.py new film > selin.json   # değerleri değiştir
 python studyo/scripts/studyo.py card selin.json
 python studyo/scripts/studyo.py film selin.json --image-model nano-banana --video-model kling --out selin-film.md
 python studyo/scripts/studyo.py lint "<kendi prompt'un>" --kind video --chars Selin

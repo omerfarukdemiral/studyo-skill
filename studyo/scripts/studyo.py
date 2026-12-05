@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Stüdyo: görsel ve video prompt yönetmeni (komut satırı aracı).
 
-Stüdyo 2.0 eğitimindeki teknikleri (beş katman, dört alışkanlık, kamera dili,
-model profilleri, tutarlılık, düzenleme, video, çekim listesi, iki karakter)
-kod olarak uygular. Bağımlılığı yok; Python 3.9+.
+Prompt kurallarını (beş katman, dört alışkanlık, kamera dili, model profilleri,
+tutarlılık, düzenleme, video, çekim listesi, iki karakter) kod olarak uygular.
+Bağımlılığı yok; Python 3.9+.
 
 Kullanım:
+  python studyo.py new     urun > proje.json        (tarifler: new --list)
+  python studyo.py formats
   python studyo.py card    proje.json --char defne
   python studyo.py image   proje.json --model gpt-image [--camera-first]
   python studyo.py video   proje.json --shot 2 --model veo
@@ -32,6 +34,7 @@ VOCAB: dict[str, dict[str, str]] = {
         "geniş plan": "wide shot",
         "boy plan": "full shot",
         "orta plan": "medium shot",
+        "orta yakın plan": "medium close-up",
         "ikili orta plan": "medium two-shot",
         "yakın plan": "close-up",
         "detay plan": "extreme close-up",
@@ -46,12 +49,16 @@ VOCAB: dict[str, dict[str, str]] = {
         "omuz üstü": "over-the-shoulder shot",
         "karşı çekim": "reverse over-the-shoulder shot",
         "öznel çekim": "POV shot, first-person view",
+        "tepeden": "top-down flat lay",
+        "45 derece": "45-degree angle",
+        "üç çeyrek": "three-quarter view",
     },
     "lens": {
         "ultra geniş": "16mm ultra wide-angle lens",
         "geniş açı": "24mm wide-angle lens",
         "normal": "50mm standard lens",
         "35mm": "35mm lens",
+        "makro": "100mm macro lens",
         "portre": "85mm portrait lens",
         "telefoto": "200mm telephoto lens, background compression",
     },
@@ -88,6 +95,10 @@ VOCAB: dict[str, dict[str, str]] = {
         "kontur": "rim light",
         "arkadan": "backlight",
         "neonlu gece": "rainy night with neon reflections",
+        "stüdyo yumuşak": "soft diffused studio lighting from the upper left, subtle soft shadow beneath",
+        "stüdyo dramatik": "single hard key light from the side, deep shadows, dark background",
+        "pencere ışığı": "soft natural window light from the side",
+        "gün ışığı": "bright natural daylight",
     },
     "style": {
         "film fotoğraf": "shot on Kodak Portra 400 film, natural grain",
@@ -98,8 +109,32 @@ VOCAB: dict[str, dict[str, str]] = {
         "belgesel": "natural, documentary style",
         "sakin": "calm, intimate, cinematic",
         "enerjik": "energetic, lively, cinematic",
+        "ürün fotoğrafı": "clean commercial product photography",
+        "editoryal": "editorial photography, natural colors",
+        "telefon videosu": "handheld smartphone footage, natural colors, casual authentic feel",
+        "eskiz": "rough pencil storyboard sketch, grayscale, simple shapes",
+        "guaj": "soft gouache illustration, visible brush texture, warm muted palette",
+        "düz vektör": "flat vector-style illustration, two solid flat colors, thick rounded strokes",
     },
 }
+
+FORMATS: dict[str, tuple[str, str]] = {
+    "instagram-dikey": ("4:5", "Instagram gönderi, akışta en geniş alan"),
+    "instagram-kare": ("1:1", "Kare gönderi, ürün kataloğu"),
+    "hikaye": ("9:16", "Hikâye, Reels, TikTok, Shorts"),
+    "reels": ("9:16", "Hikâye, Reels, TikTok, Shorts"),
+    "youtube": ("16:9", "YouTube kapak ve video, sunum, web hero"),
+    "linkedin": ("1.91:1", "LinkedIn / X bağlantı görseli"),
+    "afis": ("2:3", "Afiş, baskı"),
+    "sinematik": ("2.39:1", "Sinematik geniş kadraj"),
+}
+
+
+def aspect_of(v: str | None) -> str:
+    if not v:
+        return ""
+    return FORMATS.get(tr_lower(v).replace("â", "a").replace("ş", "s").replace("ı", "i"), (v, ""))[0]
+
 
 IMAGE_MODELS = ["nano-banana", "gpt-image", "midjourney", "seedream", "flux", "generic"]
 VIDEO_MODELS = ["veo", "kling", "seedance", "generic"]
@@ -137,7 +172,10 @@ def join_nonempty(parts, sep=", "):
 # Karakter kartı (04-tutarlilik)
 # ---------------------------------------------------------------------------
 def identity_card(c: dict) -> str:
-    """Defne, a 28-year-old ... with <hair>, <face>, <accessories>, wearing <outfit>"""
+    """Defne, a 28-year-old ... with <hair>, <face>, <accessories>, wearing <outfit>
+    Ürün ya da hazır kart için: {"card": "..."} doğrudan kullanılır."""
+    if c.get("card"):
+        return c["card"]
     features = join_nonempty([c.get("hair"), c.get("face"), c.get("accessories")])
     out = c["name"]
     if c.get("descriptor"):
@@ -150,10 +188,15 @@ def identity_card(c: dict) -> str:
 
 
 def short_card(c: dict) -> str:
+    if c.get("card") and not c.get("short"):
+        return c["card"]
     return c["name"] + (f" ({c['short']})" if c.get("short") else "")
 
 
 def sheet_prompt(c: dict) -> str:
+    if c.get("kind") == "product":
+        return (f"Product reference sheet of {identity_card(c)}: front view, side view, back view and top view, "
+                "plain light gray background, even soft studio lighting, sharp focus.")
     return (f"Character reference sheet of {identity_card(c)}. Front view, side view, back view and a "
             "close-up portrait, full body, neutral standing pose, plain light gray background, even studio lighting.")
 
@@ -187,6 +230,12 @@ def reference_preamble(chars: list[dict], model: str) -> str:
         return " ".join(f"{c['name']} is @Image{c.get('_ref', i + 1)}." for i, c in enumerate(chars))
     if len(chars) == 1:
         c = chars[0]
+        if c.get("kind") == "self":
+            return ("Use the attached photo as the identity reference; keep the person's face and identity "
+                    "exactly as in the reference photo.")
+        if c.get("kind") == "product":
+            return (f"Use the attached product photo as the reference for {c['name']}; keep its shape, color, "
+                    "logo and proportions exactly as in the reference.")
         return (f"Use the attached character sheet as the reference for {c['name']}; keep "
                 f"{c.get('pronoun', 'their')} face, hair, accessories and outfit identical to the reference.")
     ordinals = ["first", "second", "third", "fourth"]
@@ -216,6 +265,7 @@ def build_image(spec: dict, model: str = "generic", camera_first: bool = False) 
     light = term("light", img.get("light") or g.get("light"))
     camera = camera_sentence(img.get("camera", {}))
     style = term("style", img.get("style") or g.get("style"))
+    img = dict(img, aspect=img.get("aspect") or g.get("aspect", ""))
 
     body = [sentence(subject), sentence(environment), positions_sentence(img.get("positions", {}), chars),
             sentence(light), sentence(camera), sentence(style), text_sentence(img.get("text"))]
@@ -229,7 +279,7 @@ def build_image(spec: dict, model: str = "generic", camera_first: bool = False) 
 
 
 def adapt_image(prompt: str, model: str, img: dict) -> str:
-    aspect = img.get("aspect", "")
+    aspect = aspect_of(img.get("aspect"))
     if model == "midjourney":
         prompt = prompt.replace('"', "'") if not img.get("text") else prompt
         params = []
@@ -359,11 +409,13 @@ def lint(text: str, kind: str = "image", chars: list[str] | None = None) -> list
     if re.search(r"\b(in the style of|style of|by [A-Z][a-z]+ [A-Z][a-z]+)", text):
         out.append(("UYARI", "Sanatçı adıyla stil istenmiş olabilir. Tekniği tarif et: malzeme + teknik + doku."))
 
-    if re.search(r"\b(reads|says|written|text|sign|poster|title|caption|label)\b", low) and '"' not in text:
+    if re.search(r"\b(reads|says|written|signage|sign that|caption|label that|headline|lettering|the words)\b", low) and '"' not in text:
         if kind == "image":
             out.append(("UYARI", 'Görselde metin isteniyor gibi ama tırnak yok. Metni "tırnak içinde" ve yazı tipiyle yaz.'))
     quoted = re.findall(r'"([^"]+)"', text)
-    if any(ch in q for q in quoted for ch in "İıŞşĞğ"):
+    if kind == "video" and any(ch in q for q in quoted for ch in "çğıöşüÇĞİÖŞÜ"):
+        out.append(("BİLGİ", "Diyalog Türkçe. Telaffuzu ve dudak senkronunu dinleyerek kontrol et; sorun olursa cümleyi kısalt."))
+    elif any(ch in q for q in quoted for ch in "İıŞşĞğ"):
         out.append(("BİLGİ", "Tırnak içinde Türkçe karakter var. Üretimden sonra harf harf kontrol et "
                               "(büyük harfe çeviren modeller 'İ'yi 'I' yapabiliyor). Metin kritikse GPT Image."))
 
@@ -451,7 +503,7 @@ def build_film(spec: dict, image_model: str, video_model: str) -> str:
     lines = [f"# {title}", ""]
     chars = spec.get("characters", {})
     if chars:
-        lines += ["## Karakter kartları", ""]
+        lines += ["## Kimlik kartları", ""]
         for k, c in chars.items():
             lines += [f"**{c['name']}**", "", "```", identity_card(c), "```", "",
                       "Karakter sayfası prompt'u:", "", "```", sheet_prompt(c), "```", ""]
@@ -464,7 +516,7 @@ def build_film(spec: dict, image_model: str, video_model: str) -> str:
     for i, s in enumerate(spec.get("shots", []), 1):
         v = build_video(spec, s, video_model)
         lines += [f"## Çekim {i} · {s.get('summary', '')}", "",
-                  f"**Başlangıç karesi** · {image_model} · karakter sayfalarını referans olarak ekle", "",
+                  f"**Başlangıç karesi** · {image_model} · varsa karakter/ürün referans görsellerini ekle", "",
                   "```", build_start_frame(spec, s, image_model), "```", "",
                   f"**Video** · {video_model} · {s.get('duration', 4)} sn · taslak (düşük çözünürlük)", "",
                   "```", v["prompt"], "```", ""]
@@ -478,8 +530,8 @@ def build_film(spec: dict, image_model: str, video_model: str) -> str:
     lines += ["## Süreklilik kontrolü", ""]
     lines += [f"- {n}" for n in notes] if notes else ["- Sorun bulunmadı: konumlar, hareket sayısı ve ölçek ritmi tutarlı."]
     lines += ["", "## Üretim sırası", "",
-              "1. Karakter sayfalarını üret ve kontrol et (dört görünüşte saç, aksesuar, kıyafet aynı mı?).",
-              "2. Her başlangıç karesini, karakter sayfalarını referans vererek üret.",
+              "1. Karakter/ürün referans sayfalarını üret ve kontrol et (bütün görünüşlerde ayırt edici detaylar aynı mı?).",
+              "2. Her başlangıç karesini referans sayfalarını vererek üret.",
               "3. Kareleri seç ve gerekiyorsa tek değişiklikli komutlarla düzelt.",
               "4. Her kareyi kendi video prompt'uyla taslak olarak canlandır (düşük çözünürlük, 4–5 sn).",
               "5. Sadece onaylanan çekimleri final kalitede yeniden üret, sonra kurguya diz."]
@@ -505,13 +557,24 @@ Ayrıntılı profil kuralları: references/03-model-profilleri.md
 """
 
 
+TARIF_DIR = Path(__file__).resolve().parents[1] / "assets" / "tarifler"
+
+
+def recipes() -> dict[str, str]:
+    out = {}
+    for f in sorted(TARIF_DIR.glob("*.json")):
+        data = json.loads(f.read_text(encoding="utf-8"))
+        out[f.stem] = data.get("_tarif", "")
+    return out
+
+
 def load(path: str) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def print_lint(issues):
     if not issues:
-        print("✓ Eğitimdeki kurallara göre sorun bulunmadı.")
+        print("✓ Kurallara göre sorun bulunmadı.")
     for lvl, msg in issues:
         print(f"[{lvl}] {msg}")
 
@@ -546,6 +609,9 @@ def main(argv=None) -> int:
     vo.add_argument("kind", nargs="?", choices=list(VOCAB))
 
     sub.add_parser("models", help="Karar ağacı")
+    n = sub.add_parser("new", help="Hazır senaryodan proje dosyası iskeleti")
+    n.add_argument("recipe", nargs="?"); n.add_argument("--list", action="store_true")
+    sub.add_parser("formats", help="Platform oran ön ayarları")
 
     a = p.parse_args(argv)
     if a.cmd == "card":
@@ -589,6 +655,19 @@ def main(argv=None) -> int:
                 print(f"  {t:<24} {en}")
     elif a.cmd == "models":
         print(MODELS_TEXT)
+    elif a.cmd == "formats":
+        for k, (r, d) in FORMATS.items():
+            print(f"  {k:<16} {r:<7} {d}")
+    elif a.cmd == "new":
+        rs = recipes()
+        if a.list or not a.recipe:
+            for k, d in rs.items():
+                print(f"  {k:<14} {d}")
+            return 0
+        if a.recipe not in rs:
+            print(f"Bilinmeyen tarif: {a.recipe}. Liste için: new --list", file=sys.stderr)
+            return 2
+        print((TARIF_DIR / f"{a.recipe}.json").read_text(encoding="utf-8"), end="")
     return 0
 
 

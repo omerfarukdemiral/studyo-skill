@@ -76,7 +76,7 @@ Defne laughs and says: "Yetiştim!"
 ```
 - Diyalog kısa olsun (4 saniyede en fazla bir cümle).
 - Konuşanı adıyla belirt.
-- Ses modülü (Modül 3) bu temelin üstüne gelecek: müzik, seslendirme, mix.
+- Müzik ve uzun seslendirme ayrı araçlarda yapılıp kurguda eklenir.
 
 ## Video prompt şablonu
 
@@ -92,4 +92,4 @@ Defne laughs and says: "Yetiştim!"
 
 ## Maliyet disiplini
 
-Bütün hareket denemelerini taslakta yap (düşük çözünürlük, 4–5 sn). Final kaliteye sadece onaylanan çekimi gönder. Eğitimdeki bütün videolar 480p, 4 saniyelik taslaktır.
+Bütün hareket denemelerini taslakta yap (düşük çözünürlük, 4–5 sn). Final kaliteye sadece onaylanan çekimi gönder. Örneklerdeki bütün videolar 480p, 4 saniyelik taslaktır.

@@ -1,6 +1,6 @@
 # Yağmurda atölyeye · Defne
 
-## Karakter kartları
+## Kimlik kartları
 
 **Defne**
 
@@ -25,7 +25,7 @@ Character reference sheet of Defne, a 28-year-old Turkish woman illustrator with
 
 ## Çekim 1 · Yokuşu koşarak çıkıyor
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 Use the attached character sheet as the reference for Defne; keep her face, hair, accessories and outfit identical to the reference. Defne, a 28-year-old Turkish woman illustrator with voluminous curly copper-red shoulder-length hair, light freckles, round tortoiseshell glasses, wearing a mustard-yellow raincoat over a white t-shirt, running uphill toward the camera through heavy rain, small in the frame. A steep cobblestone street in Galata, Istanbul, Galata Tower glowing at the top of the street. Rainy blue-hour evening, cool blue ambient light mixed with warm lamp glow and neon reflections on wet surfaces. Extreme wide shot. Cinematic film still, shot on 35mm film, natural grain. Aspect ratio 16:9.
@@ -45,7 +45,7 @@ blurry, distorted hands, extra fingers, morphing face, flickering
 
 ## Çekim 2 · Kameraya doğru koşuyor, gülüyor
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 Use the attached character sheet as the reference for Defne; keep her face, hair, accessories and outfit identical to the reference. Defne, a 28-year-old Turkish woman illustrator with voluminous curly copper-red shoulder-length hair, light freckles, round tortoiseshell glasses, wearing a mustard-yellow raincoat over a white t-shirt, running toward the camera, laughing, holding her sketchbook under her raincoat. A steep cobblestone street in Galata, Istanbul, Galata Tower glowing at the top of the street. Rainy blue-hour evening, cool blue ambient light mixed with warm lamp glow and neon reflections on wet surfaces. Medium shot. Cinematic film still, shot on 35mm film, natural grain. Aspect ratio 16:9.
@@ -69,7 +69,7 @@ Lint:
 
 ## Çekim 3 · Atölyeye girip saçını silkeliyor
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 Use the attached character sheet as the reference for Defne; keep her face, hair, accessories and outfit identical to the reference. Defne, a 28-year-old Turkish woman illustrator with voluminous curly copper-red shoulder-length hair, light freckles, round tortoiseshell glasses, wearing a mustard-yellow raincoat over a white t-shirt, stepping inside out of the rain, wet curls, droplets on her glasses. The doorway of her small art studio in Karaköy, the rainy blue street behind her. Rainy blue-hour evening, cool blue ambient light mixed with warm lamp glow and neon reflections on wet surfaces. Close-up. Cinematic film still, shot on 35mm film, natural grain. Aspect ratio 16:9.
@@ -89,7 +89,7 @@ blurry, distorted hands, extra fingers, morphing face, flickering
 
 ## Çekim 4 · Masaya oturup çizmeye başlıyor
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 Use the attached character sheet as the reference for Defne; keep her face, hair, accessories and outfit identical to the reference. Defne, a 28-year-old Turkish woman illustrator with voluminous curly copper-red shoulder-length hair, light freckles, round tortoiseshell glasses, wearing a mustard-yellow raincoat over a white t-shirt, sitting at her desk, a damp sketchbook open in front of her, pencil in hand. At a wooden desk in her small cluttered art studio in Karaköy, tall window streaked with rain. Warm desk lamp glow against the cool blue rainy window. Medium shot. Cinematic film still, shot on 35mm film, natural grain. Aspect ratio 16:9.
@@ -113,8 +113,8 @@ blurry, distorted hands, extra fingers, morphing face, flickering
 
 ## Üretim sırası
 
-1. Karakter sayfalarını üret ve kontrol et (dört görünüşte saç, aksesuar, kıyafet aynı mı?).
-2. Her başlangıç karesini, karakter sayfalarını referans vererek üret.
+1. Karakter/ürün referans sayfalarını üret ve kontrol et (bütün görünüşlerde ayırt edici detaylar aynı mı?).
+2. Her başlangıç karesini referans sayfalarını vererek üret.
 3. Kareleri seç ve gerekiyorsa tek değişiklikli komutlarla düzelt.
 4. Her kareyi kendi video prompt'uyla taslak olarak canlandır (düşük çözünürlük, 4–5 sn).
 5. Sadece onaylanan çekimleri final kalitede yeniden üret, sonra kurguya diz.

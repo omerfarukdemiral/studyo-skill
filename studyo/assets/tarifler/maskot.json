@@ -1,0 +1,22 @@
+{
+  "_tarif": "Marka maskotu / ikon konsepti + karakter sayfası",
+  "_nasil": "Önce card komutuyla karakter sayfasını üret; sonraki bütün kullanımlarda referans ver. Son logo için vektör araçta yeniden çiz. Komut: card proje.json / image proje.json --model gpt-image",
+  "characters": {
+    "maskot": {
+      "name": "Fındık",
+      "card": "Fındık, a small round friendly hedgehog mascot with soft rust-orange spikes, big black eyes and a tiny mint-green scarf",
+      "pronoun": "its"
+    }
+  },
+  "image": {
+    "characters": [
+      "maskot"
+    ],
+    "references": false,
+    "action": "waving with one paw, standing upright",
+    "environment": "centered on a plain white background",
+    "light": "flat even lighting",
+    "style": "düz vektör",
+    "aspect": "instagram-kare"
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Sorun
 
-Model hafıza tutmaz; her üretim sıfırdan başlar. `A young woman with red hair and a yellow coat` + dört farklı sahne yazıldığında eğitimde: gözlük hiçbirinde yoktu, saç hiçbirinde kıvırcık değildi, kıyafet her sahnede farklıydı (yağmurluk, yün palto, kaban).
+Model hafıza tutmaz; her üretim sıfırdan başlar. `A young woman with red hair and a yellow coat` + dört farklı sahne yazıldığında denemede: gözlük hiçbirinde yoktu, saç hiçbirinde kıvırcık değildi, kıyafet her sahnede farklıydı (yağmurluk, yün palto, kaban).
 
 ## Tutarlılık merdiveni
 

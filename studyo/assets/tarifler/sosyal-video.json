@@ -1,0 +1,32 @@
+{
+  "_tarif": "Dikey sosyal medya videosu, UGC / telefon tarzı",
+  "_nasil": "Tek çekimde tek aksiyon; ilk saniyede dikkat çek. Komut: video proje.json --shot 1 --model kling",
+  "characters": {
+    "kisi": {
+      "name": "a young woman",
+      "card": "a young woman in her twenties with a messy bun and an oversized beige sweater",
+      "pronoun": "her"
+    }
+  },
+  "global": {
+    "environment": "a cozy small kitchen",
+    "light": "pencere ışığı",
+    "tempo": "telefon videosu",
+    "aspect": "hikaye"
+  },
+  "shots": [
+    {
+      "summary": "Kahveyi döküp kameraya gülümsüyor",
+      "scale": "orta plan",
+      "move": "el kamerası",
+      "frame": "holding a French press over a mug",
+      "actions": {
+        "kisi": "pours coffee from a French press into a mug, then looks at the camera and smiles"
+      },
+      "micro": [
+        "steam rising from the mug"
+      ],
+      "duration": 5
+    }
+  ]
+}

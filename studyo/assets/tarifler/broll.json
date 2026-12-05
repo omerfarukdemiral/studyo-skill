@@ -1,0 +1,21 @@
+{
+  "_tarif": "B-roll / atmosfer klibi (metinden video)",
+  "_nasil": "Karakter yok; mekân + ışık + tek yavaş hareket. Komut: video proje.json --shot 1 --model veo",
+  "global": {
+    "tempo": "sinematik",
+    "aspect": "youtube",
+    "audio": "soft wind, distant ferry horn, seagulls, no music"
+  },
+  "shots": [
+    {
+      "summary": "Sisli Boğaz",
+      "scale": "çok geniş plan",
+      "move": "pan",
+      "actions": {
+        "a misty Bosphorus at dawn": "lies calm, ferries gliding in the distance"
+      },
+      "physics": "thin fog drifting over the water, first golden light on the minarets",
+      "duration": 5
+    }
+  ]
+}

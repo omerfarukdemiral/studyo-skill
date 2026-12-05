@@ -1,19 +1,12 @@
-"""Rehber sayfasını derler: _site/ içine index.html + studyo.skill.
-
-Sözlük tablosu doğrudan studyo.py'deki VOCAB'tan gelir; böylece sayfa ile
-skill hiçbir zaman ayrışmaz.
-"""
+"""Tanıtım sayfasını derler: _site/ içine index.html + güncel studyo.skill paketi."""
 import json
 import os
 import shutil
-import sys
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
-sys.path.insert(0, str(ROOT / "studyo" / "scripts"))
-import studyo  # noqa: E402
 
 
 def build() -> None:
@@ -21,7 +14,6 @@ def build() -> None:
     OUT.mkdir()
 
     html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-    html = html.replace("/*VOCAB_JSON*/{}", json.dumps(studyo.VOCAB, ensure_ascii=False))
     sha = os.environ.get("GITHUB_SHA", "")[:7]
     ref = os.environ.get("GITHUB_REF_NAME", "")
     if sha:

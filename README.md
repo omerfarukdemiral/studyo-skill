@@ -1,73 +1,67 @@
 # Stüdyo · Görsel ve video prompt yönetmeni
 
-Stüdyo 2.0 eğitiminin (Modül 1 Görsel, Modül 2 Video) bütün tekniklerini tek bir Agent Skill'de toplar. Türkçe anlatırsın; skill hedef modele hazır, kopyalanabilir İngilizce prompt'u, gerekçesini ve kontrol listesini verir.
+Ne istediğini Türkçe anlat; Stüdyo kullandığın görsel ya da video aracına hazır, kopyalanabilir İngilizce prompt'u yazsın. Claude için bir Agent Skill.
+
+**Sayfa ve indirme:** https://omerfarukdemiral.github.io/studyo-skill/
 
 > Semih'e, Stüdyo 2.0'ın ardından. İyi çekimler. — Ömer
 
-**📖 Kullanım rehberi: https://omerfarukdemiral.github.io/studyo-skill/**
-
 ## Neler yapar?
 
-- **Sahne tarifi:** Beş katman (özne, ortam, ışık, kamera, stil) ve dört alışkanlık
-- **Kamera dili:** Plan, açı, lens, kompozisyon, hareket; Türkçe terimden İngilizce ifadeye
-- **Model seçimi ve biçimi:** Nano Banana, GPT Image, Midjourney, Seedream, FLUX, Veo, Kling, Seedance
-- **Tutarlılık:** Kimlik kartı, karakter sayfası, referanslı sahne
-- **Düzenleme:** Tek değişiklik + koruma cümlesi
-- **Video:** Değişimi yazan prompt, bir çekim bir aksiyon, küçük hareketler, Veo ses satırı
-- **Sahne kurma:** Çekim listesi, başlangıç kareleri, süreklilik raporu, iki karakter ve 180 derece kuralı
-- **Teşhis:** Eğitimdeki kurallara göre lint
+| İş | Örnek |
+|---|---|
+| Ürün fotoğrafı | "Seramik kupam için beyaz fonda e-ticaret fotoğrafı" |
+| Sosyal medya, kapak, afiş | "Kafem için aynı tonda 5 Instagram gönderisi" |
+| Yemek, mekân, portre, maskot, illüstrasyon | "Menemen için menü fotoğrafı" |
+| Video | "Bu ürün fotoğrafını 5 saniyelik videoya çevir" |
+| Kısa film, çekim listesi, iki karakter | "Aynı karakterle 4 çekimlik tanıtım filmi" |
+| Düzenleme | "Arka planı beyaz yap, geri kalan aynı kalsın" |
+| Prompt düzeltme ve görselden prompt | "Bu prompt neden kötü?", "bu fotoğrafın benzerini yaz" |
+| Model seçimi | "Bunun için hangi aracı kullanayım?" |
 
-Ayrıntılar: [Yetenek haritası](docs/yetenek-haritasi.md) · [PRD](docs/PRD.md) · [İlk deneme rehberi](docs/semih-ilk-deneme.md)
+Desteklenen araçlar: Nano Banana, GPT Image, Midjourney, Seedream, FLUX, Veo, Kling, Seedance; listede olmayan araçlar için genel kurallar.
 
 ## Kurulum
 
-**Claude.ai:** [Releases](../../releases) sayfasından `studyo.skill` dosyasını indir, Ayarlar → Yetenekler bölümünden yükle (organizasyonun izin veriyorsa). Kod yürütmeyi aç.
-
-**Claude Code:**
-```bash
-git clone <bu repo> && cp -r studyo-skill/studyo ~/.claude/skills/studyo
-```
-
-**Gemini Gem / Custom GPT:** `studyo/SKILL.md` talimat olarak, `studyo/references/*.md` bilgi dosyası olarak eklenir. Komut satırı aracı çalışmaz; kurallar aynı şekilde uygulanır.
+- **Claude.ai:** [studyo.skill](https://omerfarukdemiral.github.io/studyo-skill/studyo.skill) dosyasını indir, Ayarlar → Yetenekler bölümünden yükle, kod yürütmeyi aç.
+- **Claude Code:** `git clone https://github.com/omerfarukdemiral/studyo-skill && cp -r studyo-skill/studyo ~/.claude/skills/studyo`
+- **Gemini Gem / Custom GPT:** `studyo/SKILL.md` talimat, `studyo/references/*.md` bilgi dosyası olarak eklenir. Komut satırı aracı orada çalışmaz.
 
 ## Komut satırı aracı
 
-Python 3.9+, bağımlılık yok.
+Python 3.9+, bağımlılık yok. Claude kod çalıştırabildiğinde bu aracı kendisi kullanır.
 
 ```bash
 S=studyo/scripts/studyo.py
-python $S models                                  # karar ağacı
-python $S vocab move                              # Türkçe terim → prompt ifadesi
-python $S card  studyo/assets/ornekler/ilk-karsilasma.json
-python $S image studyo/assets/ornekler/defne-yagmurda.json --model gpt-image
-python $S video studyo/assets/ornekler/ilk-karsilasma.json --shot 2 --model veo
-python $S film  studyo/assets/proje-sablonu.json --image-model nano-banana --video-model kling --out film.md
-python $S edit  "Change her raincoat color to emerald green" --keep "Defne and the desk"
-python $S lint  "They pick up the drawings. She gives him one." --kind video --chars Defne,Kerem
+python $S new --list                       # 15 hazır senaryo
+python $S new urun > kupa.json             # senaryodan proje dosyası
+python $S image kupa.json --model seedream # görsel prompt'u
+python $S film  film.json --image-model nano-banana --video-model kling --out film.md
+python $S edit  "Make the background pure white" --keep "the mug"
+python $S lint  "<prompt>" --kind image|video|edit
+python $S formats                          # platform oranları
 ```
 
-Kendi projen için `studyo/assets/proje-sablonu.json` dosyasını kopyala. Değerler Türkçe olabilir: `"scale": "orta plan"`, `"move": "geri takip"`, `"light": "altın saat"`.
+Proje dosyasında Türkçe terim kullanılabilir: `"scale": "yakın plan"`, `"light": "stüdyo yumuşak"`, `"aspect": "instagram-dikey"`.
 
-Hazır çıktılar: [Yağmurda atölyeye](ornekler/yagmurda-atolyeye.md) · [İlk karşılaşma](ornekler/ilk-karsilasma.md) · [Balat'ta lodos (şablon)](ornekler/balat-lodos-sablon.md)
+Örnek çıktılar: [ürün videosu](ornekler/urun-videosu.md) · [kısa film](ornekler/kisa-film-sablon.md) · [iki karakter](ornekler/ilk-karsilasma.md) · [yağmurda atölyeye](ornekler/yagmurda-atolyeye.md)
 
 ## Yapı
 
 ```
-studyo/                 skill klasörü (kurulan kısım)
+studyo/                 kurulan skill klasörü
   SKILL.md              iş akışı ve çıktı biçimi
-  references/           01–09: eğitimin bilgi tabanı
+  references/           01–11: anatomi, kamera, modeller, tutarlılık, düzenleme,
+                        video, sahne, sorumlu kullanım, kontrol, senaryolar, görselden prompt
   scripts/studyo.py     kuralların kod karşılığı
-  assets/               proje şablonu, Defne ve Kerem örnekleri
+  assets/tarifler/      15 hazır senaryo (proje dosyası)
+  assets/ornekler/      çok çekimli örnek projeler
 docs/                   PRD, yetenek haritası, ilk deneme rehberi
-site/                   kullanım rehberi sayfası (GitHub Actions ile Pages'e yayınlanır)
-tools/build_site.py     sayfayı ve studyo.skill paketini derler
-ornekler/               araçla üretilmiş örnek çekim listeleri
+site/ + tools/          tanıtım sayfası (GitHub Actions ile yayınlanır)
 tests/                  python -m unittest discover tests
 ```
 
-## Güncelleme
-
-Modeller hızla değişir. Model bilgisinin tamamı tek dosyada: `studyo/references/03-model-profilleri.md`. Yeni bir sürüm çıktığında sadece orayı güncelle.
+Modeller değiştiğinde güncellenecek tek dosya: `studyo/references/03-model-profilleri.md`.
 
 ## Lisans
 

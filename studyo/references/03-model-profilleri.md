@@ -1,6 +1,6 @@
 # 03 · Model seçimi ve model profilleri
 
-> Sürüm notu: Bu profiller Stüdyo 2.0 eğitiminin hazırlandığı döneme (Aralık 2026) göredir. Modeller hızla güncellenir. Sürüm numarası değişse de **aile davranışı** genelde korunur; emin olmadığın özelliği "aracın arayüzünde kontrol edin" diye işaretle. Bu dosya skill'in güncellenecek tek yeridir.
+> Sürüm notu: Bu profiller Aralık 2026 tarihlidir. Modeller hızla güncellenir. Sürüm numarası değişse de **aile davranışı** genelde korunur; emin olmadığın özelliği "aracın arayüzünde kontrol edin" diye işaretle. Bu dosya skill'in güncellenecek tek yeridir.
 
 ## Görsel: karar ağacı
 
@@ -18,7 +18,7 @@ Her işe tek model yetmez: önce işi tanımla, sonra modeli seç. Tipik zincir:
 3. **Çoklu referans** (görsel, video, ses) ya da çok çekimli sahne mi? → **Seedance**
 4. Sadece fikir denemesi, karakter önemsiz, B-roll → herhangi biri, metinden video (text-to-video)
 
-Eğitimdeki tek denemelik karşılaştırmada aynı kare ve aynı prompt'la: Veo kamera hızını prompt'a en yakın tuttu, Kling'de karakter kameradan hızlı gidip kadraj yakın plana kaydı, Seedance saç ve koşu hareketinde en canlıydı. Tek denemeyle genelleme yapma; aynı model bir sonraki denemede farklı sonuç verebilir.
+Tek denemelik bir karşılaştırmada aynı kare ve aynı prompt'la: Veo kamera hızını prompt'a en yakın tuttu, Kling'de karakter kameradan hızlı gidip kadraj yakın plana kaydı, Seedance saç ve koşu hareketinde en canlıydı. Tek denemeyle genelleme yapma; aynı model bir sonraki denemede farklı sonuç verebilir.
 
 ## Erişim
 
@@ -51,7 +51,7 @@ Eğitimdeki tek denemelik karşılaştırmada aynı kare ve aynı prompt'la: Veo
 ### `gpt-image`
 - Talimata uyumu yüksek; uzun ve yapılandırılmış tarifleri iyi izler.
 - Metni tırnak içinde, yazı tipiyle ve konumuyla yaz: `A small poster on the wall clearly reads "İstanbul Çizim Günleri" in bold hand-lettered type.`
-- Türkçe karakterlerde eğitimde en başarılı model.
+- Türkçe karakterlerde denemelerde en başarılı model.
 - ChatGPT içinde konuşarak düzenleme yapılabilir; koruma cümlesini yine ekle.
 
 ### `midjourney`
@@ -63,12 +63,12 @@ Eğitimdeki tek denemelik karşılaştırmada aynı kare ve aynı prompt'la: Veo
 ### `seedream`
 - Fotoğrafik, yüksek çözünürlük; çoklu referansla iyi çalışır.
 - Kamera ve ışık tarifini fotoğraf terimleriyle yaz (lens, film stoku, ışık yönü).
-- Eğitimde ışık huzmeleri en sinematik buradaydı, afiş metni küçük kaldı: metni büyük istiyorsan boyutunu yaz (`large poster filling a third of the wall`).
+- Denemelerde ışık huzmeleri en sinematik buradaydı, afiş metni küçük kaldı: metni büyük istiyorsan boyutunu yaz (`large poster filling a third of the wall`).
 
 ### `flux`
 - Fotoğraf kalitesi yüksek, doğal dil.
 - Negatif prompt'a güvenme; yasak yerine olumlu tarif kullan.
-- Eğitimde saç tarife göre daha turuncu çıktı: renkleri somut yaz (`copper-red, not orange` yerine `deep copper-red like an old penny`).
+- Denemelerde saç tarife göre daha turuncu çıktı: renkleri somut yaz (`copper-red, not orange` yerine `deep copper-red like an old penny`).
 
 ### `veo`
 - Video prompt'u + **ses satırı**. Diyalog tırnak içinde, konuşanın adıyla: `Defne says softly: "Yağmur başladı."`
@@ -85,7 +85,15 @@ Eğitimdeki tek denemelik karşılaştırmada aynı kare ve aynı prompt'la: Veo
 ### `seedance`
 - Çoklu referansla ve çok çekimli sahnelerle güçlü.
 - Platform referans etiketi kullanıyorsa (ör. `@Image1`) karakter adını etikete bağla: `Defne (@Image1) … Kerem (@Image2) …`
-- Düşük çözünürlüklü taslak için uygun (eğitimdeki tüm taslaklar 480p, 4 sn).
+- Düşük çözünürlüklü taslak için uygun (örneklerdeki tüm taslaklar 480p, 4 sn).
+
+### Listede olmayan araçlar
+Sora, Runway, Luma, Ideogram, Recraft, Adobe Firefly gibi araçlarda `generic` kurallarını uygula ve aracın kendi alanlarına (negatif alan, stil ön ayarı, referans görseli, oran) bak. Bilinen eğilimler:
+- **Tipografi ağırlıklı işler** (afiş, logo konsepti): GPT Image ya da Ideogram gibi metinde güçlü bir model.
+- **Vektör / ikon:** Vektör çıktı veren bir araç (ör. Recraft) ya da konsepti tasarım aracında yeniden çizmek.
+- **Video:** Diğer video modellerinde de aynı ilkeler geçerli: tek aksiyon, tek kamera hareketi, mümkünse başlangıç karesi.
+
+Emin olmadığın bir özelliği kesinmiş gibi yazma; "aracın arayüzünde kontrol edin" de.
 
 ### `generic`
 - Model bilinmiyorsa: beş katman, İngilizce, özne başta, metin tırnakta, yasak yok, tek değişiklik.

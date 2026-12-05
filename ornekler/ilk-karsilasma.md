@@ -1,6 +1,6 @@
 # İlk karşılaşma · Defne ve Kerem
 
-## Karakter kartları
+## Kimlik kartları
 
 **Defne**
 
@@ -37,7 +37,7 @@ Character reference sheet of Kerem, a 31-year-old Turkish man who runs a vinyl r
 
 ## Çekim 1 · Defne sundurmaya sığınıyor, Kerem kapıda
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 DEFNE (first reference image): curly copper-red hair, tortoiseshell glasses, mustard-yellow raincoat. KEREM (second reference image): dark wavy hair, trimmed beard, olive-green wool coat. Keep each person's face, hair and outfit identical to their own reference; do not mix their features. Defne (curly copper-red hair, tortoiseshell glasses, mustard-yellow raincoat) and Kerem (dark wavy hair, trimmed beard, olive-green wool coat), Defne just arriving under the awning, soaked; Kerem standing in the shop doorway holding a vinyl record. Under the striped awning of a small vinyl record shop in Karaköy, Istanbul, rainy street at blue hour. Defne is always on the LEFT, Kerem is always on the RIGHT. Rainy blue-hour evening, cool blue ambient light mixed with warm lamp glow and neon reflections on wet surfaces. Wide shot. Cinematic film still, shot on 35mm film, natural grain. Aspect ratio 16:9.
@@ -51,7 +51,7 @@ Wide shot, slow push-in. Defne, on the left in the yellow raincoat, runs in from
 
 ## Çekim 2 · Çizimleri birlikte topluyorlar
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 DEFNE (first reference image): curly copper-red hair, tortoiseshell glasses, mustard-yellow raincoat. KEREM (second reference image): dark wavy hair, trimmed beard, olive-green wool coat. Keep each person's face, hair and outfit identical to their own reference; do not mix their features. Defne (curly copper-red hair, tortoiseshell glasses, mustard-yellow raincoat) and Kerem (dark wavy hair, trimmed beard, olive-green wool coat), both crouching on the wet pavement among scattered pencil drawings. Under the striped awning of a small vinyl record shop in Karaköy, Istanbul, rainy street at blue hour. Defne is always on the LEFT, Kerem is always on the RIGHT. Rainy blue-hour evening, cool blue ambient light mixed with warm lamp glow and neon reflections on wet surfaces. Medium two-shot. Cinematic film still, shot on 35mm film, natural grain. Aspect ratio 16:9.
@@ -65,7 +65,7 @@ Medium two-shot, locked-off static camera, no camera movement. Defne, on the lef
 
 ## Çekim 3 · Kerem dükkânının çizimini görüyor
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 DEFNE (first reference image): curly copper-red hair, tortoiseshell glasses, mustard-yellow raincoat. KEREM (second reference image): dark wavy hair, trimmed beard, olive-green wool coat. Keep each person's face, hair and outfit identical to their own reference; do not mix their features. Defne (curly copper-red hair, tortoiseshell glasses, mustard-yellow raincoat) and Kerem (dark wavy hair, trimmed beard, olive-green wool coat), seen over Defne's shoulder, Kerem holding a pencil drawing of his own record shop. Under the striped awning of a small vinyl record shop in Karaköy, Istanbul, rainy street at blue hour. Defne is always on the LEFT, Kerem is always on the RIGHT. Rainy blue-hour evening, cool blue ambient light mixed with warm lamp glow and neon reflections on wet surfaces. Over-the-shoulder shot, the camera stays behind Defne on the left, shallow depth of field. Cinematic film still, shot on 35mm film, natural grain. Aspect ratio 16:9.
@@ -79,7 +79,7 @@ Over-the-shoulder shot, locked-off static camera, no camera movement, the camera
 
 ## Çekim 4 · Defne defterini alıp gülümsüyor
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 DEFNE (first reference image): curly copper-red hair, tortoiseshell glasses, mustard-yellow raincoat. KEREM (second reference image): dark wavy hair, trimmed beard, olive-green wool coat. Keep each person's face, hair and outfit identical to their own reference; do not mix their features. Defne (curly copper-red hair, tortoiseshell glasses, mustard-yellow raincoat) and Kerem (dark wavy hair, trimmed beard, olive-green wool coat), seen over Kerem's shoulder, Defne facing him under the awning. Under the striped awning of a small vinyl record shop in Karaköy, Istanbul, rainy street at blue hour. Defne is always on the LEFT, Kerem is always on the RIGHT. Rainy blue-hour evening, cool blue ambient light mixed with warm lamp glow and neon reflections on wet surfaces. Reverse over-the-shoulder shot, the camera stays behind Kerem on the right. Cinematic film still, shot on 35mm film, natural grain. Aspect ratio 16:9.
@@ -97,8 +97,8 @@ Reverse over-the-shoulder shot, locked-off static camera, no camera movement, th
 
 ## Üretim sırası
 
-1. Karakter sayfalarını üret ve kontrol et (dört görünüşte saç, aksesuar, kıyafet aynı mı?).
-2. Her başlangıç karesini, karakter sayfalarını referans vererek üret.
+1. Karakter/ürün referans sayfalarını üret ve kontrol et (bütün görünüşlerde ayırt edici detaylar aynı mı?).
+2. Her başlangıç karesini referans sayfalarını vererek üret.
 3. Kareleri seç ve gerekiyorsa tek değişiklikli komutlarla düzelt.
 4. Her kareyi kendi video prompt'uyla taslak olarak canlandır (düşük çözünürlük, 4–5 sn).
 5. Sadece onaylanan çekimleri final kalitede yeniden üret, sonra kurguya diz.

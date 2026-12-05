@@ -1,0 +1,16 @@
+{
+  "_tarif": "Etkinlik afişi, başlık ve alt satır",
+  "_nasil": "Metinleri kendi etkinliğinle değiştir; tarihi üretimden sonra harf harf kontrol et. Komut: image proje.json --model gpt-image",
+  "image": {
+    "subject": "a minimal poster with a large paper-cut illustration of a seagull flying over the Galata Tower",
+    "environment": "off-white textured paper background, generous margins",
+    "light": "flat even lighting",
+    "style": "paper-cut collage, layered paper shadows, mustard and deep teal palette",
+    "text": {
+      "content": "Açık Atölye",
+      "on": "a large headline at the top",
+      "typography": "bold condensed sans-serif"
+    },
+    "aspect": "afis"
+  }
+}

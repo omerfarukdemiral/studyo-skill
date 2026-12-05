@@ -1,0 +1,17 @@
+{
+  "_tarif": "YouTube kapağı / thumbnail, metin için yarım boş",
+  "_nasil": "Metni modele değil tasarım aracına bırak. Komut: image proje.json --model flux",
+  "image": {
+    "subject": "a young man with short curly hair and round glasses, surprised expression, wide eyes, pointing at a glowing laptop screen",
+    "environment": "clean dark teal background",
+    "light": "strong colored rim light, bright key light on the face",
+    "camera": {
+      "scale": "orta yakın plan",
+      "angle": "göz hizası",
+      "lens": "portre",
+      "composition": "subject on the right third, empty left half"
+    },
+    "style": "bold saturated colors, strong contrast, crisp detail",
+    "aspect": "youtube"
+  }
+}

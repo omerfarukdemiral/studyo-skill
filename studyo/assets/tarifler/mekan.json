@@ -1,0 +1,17 @@
+{
+  "_tarif": "Mekân / iç mimari / emlak görseli",
+  "_nasil": "Gerçek mekânı yeniden tasarlıyorsan fotoğrafı referans ver ve korunacakları action'a yaz. Komut: image proje.json --model nano-banana",
+  "image": {
+    "subject": "a bright Scandinavian-style living room with a light oak floor, a linen sofa, a round travertine coffee table and tall plants",
+    "environment": "large windows overlooking a green garden",
+    "light": "gün ışığı",
+    "camera": {
+      "scale": "geniş plan",
+      "angle": "göz hizası",
+      "lens": "geniş açı",
+      "extra": "straight vertical lines, two-point perspective"
+    },
+    "style": "architectural interior photography",
+    "aspect": "youtube"
+  }
+}

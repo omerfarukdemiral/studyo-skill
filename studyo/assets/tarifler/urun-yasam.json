@@ -1,0 +1,28 @@
+{
+  "_tarif": "Ürün kullanım anında, yaşam tarzı fotoğrafı",
+  "_nasil": "Sahneyi ürününe uyan bir ana göre değiştir. Komut: image proje.json --model nano-banana",
+  "characters": {
+    "urun": {
+      "name": "the mug",
+      "kind": "product",
+      "card": "a handmade matte sage-green ceramic coffee mug with a thin gold rim and a small speckled glaze texture"
+    }
+  },
+  "image": {
+    "characters": [
+      "urun"
+    ],
+    "references": true,
+    "action": "filled with steaming black coffee, the sharpest point of the frame",
+    "environment": "on a worn oak breakfast table next to a half-eaten croissant and an open notebook",
+    "light": "pencere ışığı",
+    "camera": {
+      "scale": "orta yakın plan",
+      "angle": "45 derece",
+      "lens": "portre",
+      "dof": "shallow depth of field, soft background"
+    },
+    "style": "editoryal",
+    "aspect": "instagram-dikey"
+  }
+}

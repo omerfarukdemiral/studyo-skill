@@ -1,6 +1,6 @@
 # 08 · Sorumlu kullanım
 
-Bu bölüm sunumlarda eksik kalan konuyu tamamlar. Skill bu kurallara uyar ve kullanıcıya kısa, suçlamasız bir dille hatırlatır.
+Skill bu kurallara uyar ve kullanıcıya kısa, suçlamasız bir dille hatırlatır.
 
 ## Skill'in yapmayacakları
 

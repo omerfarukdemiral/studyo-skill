@@ -159,9 +159,51 @@ class Film(unittest.TestCase):
         self.assertTrue(any("180" in n for n in notes))
 
     def test_sablon_calisir(self):
-        spec = json.loads((ROOT / "studyo" / "assets" / "proje-sablonu.json").read_text(encoding="utf-8"))
+        spec = json.loads((ROOT / "studyo" / "assets" / "tarifler" / "film.json").read_text(encoding="utf-8"))
         self.assertIn("Başlangıç karesi", s.build_film(spec, "nano-banana", "veo"))
         self.assertEqual(s.continuity_checks(spec), [])
+
+
+TARIF = ROOT / "studyo" / "assets" / "tarifler"
+
+
+class Tarifler(unittest.TestCase):
+    def test_her_tarif_lintten_hatasiz_gecer(self):
+        names = s.recipes()
+        self.assertGreaterEqual(len(names), 15)
+        for name in names:
+            spec = json.loads((TARIF / f"{name}.json").read_text(encoding="utf-8"))
+            chars = [c["name"] for c in spec.get("characters", {}).values()]
+            if "image" in spec:
+                p = s.build_image(spec, "gpt-image")
+                self.assertNotIn("HATA", levels(s.lint(p, "image", chars)), name)
+                self.assertNotIn("UYARI", levels(s.lint(p, "image", chars)), (name, s.lint(p, "image", chars)))
+            for shot in spec.get("shots", []):
+                p = s.build_video(spec, shot, "veo")["prompt"]
+                self.assertNotIn("UYARI", levels(s.lint(p, "video", chars)), (name, s.lint(p, "video", chars)))
+
+    def test_urun_referans_cumlesi(self):
+        spec = json.loads((TARIF / "urun-yasam.json").read_text(encoding="utf-8"))
+        p = s.build_image(spec, "nano-banana")
+        self.assertTrue(p.startswith("Use the attached product photo as the reference for the mug"))
+        self.assertIn("Aspect ratio 4:5", p)
+
+    def test_kendi_fotografi(self):
+        spec = json.loads((TARIF / "portre.json").read_text(encoding="utf-8"))
+        self.assertIn("keep the person's face and identity", s.build_image(spec, "nano-banana"))
+
+    def test_format_on_ayari(self):
+        self.assertEqual(s.aspect_of("Hikaye"), "9:16")
+        self.assertEqual(s.aspect_of("instagram-dikey"), "4:5")
+        self.assertEqual(s.aspect_of("3:2"), "3:2")
+
+    def test_midjourney_format(self):
+        spec = json.loads((TARIF / "kapak.json").read_text(encoding="utf-8"))
+        self.assertTrue(s.build_image(spec, "midjourney").endswith("--ar 16:9"))
+
+    def test_metin_boslugu_yanlis_alarm_vermez(self):
+        issues = s.lint("Close-up of hands on clay, empty space at the top for text, warm light, editorial photo, 4:5 crop.")
+        self.assertFalse(any("tırnak" in m for _, m in issues))
 
 
 class Cli(unittest.TestCase):
@@ -169,7 +211,8 @@ class Cli(unittest.TestCase):
         for argv in (["models"], ["vocab", "move"], ["lint", "a test"],
                      ["image", str(EX / "defne-yagmurda.json"), "--model", "flux"],
                      ["video", str(EX / "ilk-karsilasma.json"), "--shot", "1", "--model", "veo"],
-                     ["card", str(EX / "ilk-karsilasma.json")]):
+                     ["card", str(EX / "ilk-karsilasma.json")], ["formats"], ["new", "--list"],
+                     ["new", "urun"]):
             self.assertEqual(s.main(argv), 0)
 
 

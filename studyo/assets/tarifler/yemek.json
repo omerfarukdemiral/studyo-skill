@@ -1,0 +1,17 @@
+{
+  "_tarif": "Yemek fotoğrafı, menü / sosyal medya",
+  "_nasil": "Düz yemekte tepeden, katmanlı yemekte 45 derece. Komut: image proje.json --model seedream",
+  "image": {
+    "subject": "a plate of menemen with soft scrambled eggs, glistening tomatoes and green peppers, steam rising, a piece of crusty bread on the side",
+    "environment": "on a rustic blue tiled table, a glass of Turkish tea in the background",
+    "light": "soft side light from a window, backlight on the steam",
+    "camera": {
+      "scale": "yakın plan",
+      "angle": "45 derece",
+      "lens": "portre",
+      "dof": "shallow depth of field"
+    },
+    "style": "editoryal",
+    "aspect": "instagram-dikey"
+  }
+}

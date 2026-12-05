@@ -1,0 +1,37 @@
+{
+  "_tarif": "Konuşan kişi / tanıtım (Veo, diyalog)",
+  "_nasil": "Diyalog 4–8 sn'de bir-iki kısa cümle; müziği kurguda ekle. Komut: video proje.json --shot 1 --model veo",
+  "characters": {
+    "kisi": {
+      "name": "Can",
+      "card": "Can, a man in his thirties with short dark hair and a neat beard, wearing a charcoal sweater",
+      "pronoun": "his"
+    }
+  },
+  "global": {
+    "environment": "a bright modern office with plants",
+    "light": "gün ışığı",
+    "tempo": "sakin",
+    "aspect": "hikaye",
+    "audio": "quiet office ambience, no music"
+  },
+  "shots": [
+    {
+      "summary": "Kameraya konuşuyor",
+      "scale": "orta yakın plan",
+      "move": "sabit",
+      "frame": "looking at the camera",
+      "actions": {
+        "kisi": "looks at the camera, smiles slightly and speaks"
+      },
+      "dialogue": [
+        {
+          "who": "kisi",
+          "how": "warmly",
+          "line": "Bugün size üç dakikada yeni özelliğimizi göstereceğim."
+        }
+      ],
+      "duration": 6
+    }
+  ]
+}

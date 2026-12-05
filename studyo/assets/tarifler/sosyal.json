@@ -1,0 +1,18 @@
+{
+  "_tarif": "Sosyal medya gönderisi, metin için boşluklu",
+  "_nasil": "Seri gönderide global bloğu (ışık, stil, palet) her gönderide aynen tut, sadece image.subject/action değişsin. Komut: image proje.json --model gpt-image",
+  "global": {
+    "light": "soft warm morning light",
+    "style": "clean editorial photography, warm terracotta and cream color palette",
+    "aspect": "instagram-dikey"
+  },
+  "image": {
+    "subject": "a ceramic artist's hands shaping wet clay on a pottery wheel",
+    "environment": "in a sunlit small studio, shelves of drying bowls in the background",
+    "camera": {
+      "scale": "yakın plan",
+      "angle": "tepeden",
+      "composition": "subject in the lower two thirds, empty space at the top for text"
+    }
+  }
+}

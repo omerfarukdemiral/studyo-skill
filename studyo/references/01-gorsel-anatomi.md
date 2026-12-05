@@ -96,7 +96,7 @@ Model genellikle baştaki kelimelere daha çok ağırlık verir. Uzun prompt'ta 
 - Özne sonda (zayıf): `A cobblestone street in Galata with cafés, cats sleeping on the steps, Galata Tower at the end, and a woman in a yellow raincoat.`
 - Özne başta (güçlü): `Defne in a mustard-yellow raincoat walking down a cobblestone street in Galata, cafés and sleeping cats around her, Galata Tower at the end.`
 
-**Çatışma çözümü:** Eğitimde hem "özne başa" hem "kamera cümlesini başa" denir. Kural: Varsayılan olarak özne başta. Sahnenin asıl fikri kamera ise (dramatik alt açı, kuş bakışı, öznel çekim) ya da model bir önceki denemede açıyı görmezden geldiyse kamera cümlesi başa geçer.
+**Çatışma çözümü:** "Özne başa" ve "kamera cümlesi başa" kuralları çakışabilir. Kural: Varsayılan olarak özne başta. Sahnenin asıl fikri kamera ise (dramatik alt açı, kuş bakışı, öznel çekim) ya da model bir önceki denemede açıyı görmezden geldiyse kamera cümlesi başa geçer.
 
 ### Bonus: İngilizce yaz
 

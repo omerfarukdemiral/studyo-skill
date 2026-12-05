@@ -19,7 +19,7 @@ Bir film çekimlerin toplamıdır.
 
 Her satır için iki prompt üretilir: **başlangıç karesi** (görsel modeli) ve **video** (video modeli).
 
-Eğitimdeki "Yağmurda atölyeye" video prompt'ları:
+Örnek: "Yağmurda atölyeye" video prompt'ları:
 1. `Slow crane down from rooftop height to street level as Defne runs uphill through heavy rain toward the camera, raindrops falling, wet cobblestones shimmering, Galata Tower glowing. Realistic motion.`
 2. `Tracking shot: the camera moves backward at her pace as Defne runs toward camera through the rain, laughing, protecting her sketchbook under her raincoat, hair bouncing, raindrops streaking past. Cinematic, realistic motion.`
 3. `Close-up, handheld. Defne steps inside out of the rain, shakes the water from her curly hair, wipes droplets off her glasses and smiles softly. Rain keeps falling in the blue street behind her.`

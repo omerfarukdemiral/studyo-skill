@@ -1,6 +1,6 @@
 # Balat'ta lodoslu sabah
 
-## Karakter kartları
+## Kimlik kartları
 
 **Defne**
 
@@ -24,7 +24,7 @@ Character reference sheet of Defne, a 28-year-old Turkish woman illustrator with
 
 ## Çekim 1 · Rüzgârda merdivenleri çıkıyor
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 Use the attached character sheet as the reference for Defne; keep her face, hair, accessories and outfit identical to the reference. Defne, a 28-year-old Turkish woman illustrator with voluminous curly copper-red shoulder-length hair, light freckles, round tortoiseshell glasses, wearing a mustard-yellow raincoat over a white t-shirt, small in the frame, climbing the stepped street, laundry flapping above. A steep stepped street in Balat, Istanbul, colorful old wooden houses, laundry lines between windows. Windy overcast morning, strong lodos wind, soft diffused light, warm tones. Extreme wide shot. Shot on Kodak Portra 400 film, natural grain. Aspect ratio 16:9.
@@ -42,7 +42,7 @@ Lint:
 
 ## Çekim 2 · Bir sayfa uçuyor
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 Use the attached character sheet as the reference for Defne; keep her face, hair, accessories and outfit identical to the reference. Defne, a 28-year-old Turkish woman illustrator with voluminous curly copper-red shoulder-length hair, light freckles, round tortoiseshell glasses, wearing a mustard-yellow raincoat over a white t-shirt, stopping on the steps, the wind lifting the pages of her open sketchbook. A steep stepped street in Balat, Istanbul, colorful old wooden houses, laundry lines between windows. Windy overcast morning, strong lodos wind, soft diffused light, warm tones. Medium shot. Shot on Kodak Portra 400 film, natural grain. Aspect ratio 16:9.
@@ -60,7 +60,7 @@ Lint:
 
 ## Çekim 3 · Çizimi bir balkondan geri alıyor
 
-**Başlangıç karesi** · nano-banana · karakter sayfalarını referans olarak ekle
+**Başlangıç karesi** · nano-banana · varsa karakter/ürün referans görsellerini ekle
 
 ```
 Use the attached character sheet as the reference for Defne; keep her face, hair, accessories and outfit identical to the reference. Defne, a 28-year-old Turkish woman illustrator with voluminous curly copper-red shoulder-length hair, light freckles, round tortoiseshell glasses, wearing a mustard-yellow raincoat over a white t-shirt, looking up toward a wooden balcony, smiling. A steep stepped street in Balat, Istanbul, colorful old wooden houses, laundry lines between windows. Windy overcast morning, strong lodos wind, soft diffused light, warm tones. Close-up, low-angle shot. Shot on Kodak Portra 400 film, natural grain. Aspect ratio 16:9.
@@ -78,8 +78,8 @@ Defne is @Image1. Close-up, low-angle shot, locked-off static camera, no camera 
 
 ## Üretim sırası
 
-1. Karakter sayfalarını üret ve kontrol et (dört görünüşte saç, aksesuar, kıyafet aynı mı?).
-2. Her başlangıç karesini, karakter sayfalarını referans vererek üret.
+1. Karakter/ürün referans sayfalarını üret ve kontrol et (bütün görünüşlerde ayırt edici detaylar aynı mı?).
+2. Her başlangıç karesini referans sayfalarını vererek üret.
 3. Kareleri seç ve gerekiyorsa tek değişiklikli komutlarla düzelt.
 4. Her kareyi kendi video prompt'uyla taslak olarak canlandır (düşük çözünürlük, 4–5 sn).
 5. Sadece onaylanan çekimleri final kalitede yeniden üret, sonra kurguya diz.

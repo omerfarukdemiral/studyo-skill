@@ -1,0 +1,32 @@
+{
+  "_tarif": "Çocuk kitabı / illüstrasyon sayfası",
+  "_nasil": "Stil cümlesini her sayfada aynen tekrarla; karakter için kimlik kartı kullan. Komut: image proje.json --model nano-banana",
+  "characters": {
+    "ela": {
+      "name": "Ela",
+      "descriptor": "7-year-old girl",
+      "hair": "two short black braids",
+      "face": "rosy cheeks",
+      "outfit": "a yellow raincoat and red rubber boots",
+      "short": "two short black braids, yellow raincoat, red boots",
+      "pronoun": "her"
+    }
+  },
+  "global": {
+    "style": "guaj"
+  },
+  "image": {
+    "characters": [
+      "ela"
+    ],
+    "references": false,
+    "action": "jumping into a puddle, laughing",
+    "environment": "a quiet cobblestone street after rain, a cat watching from a windowsill",
+    "light": "soft overcast light after the rain",
+    "camera": {
+      "scale": "boy plan",
+      "angle": "göz hizası"
+    },
+    "aspect": "youtube"
+  }
+}
